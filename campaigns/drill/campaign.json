@@ -1,0 +1,764 @@
+{
+ "format": "emperor-campaign",
+ "version": 1,
+ "id": "drill",
+ "title": "Manoeuvres on the Linde",
+ "subtitle": "A fictional exercise for new commanders",
+ "years": "Exercise",
+ "tutorial": true,
+ "description": "Two divisions and a cavalry brigade must cross a river, find the enemy behind it and take the town of Lindenau within six days. Everything here is invented.",
+ "start": "1806-09-01",
+ "days": 6,
+ "first": "fr",
+ "scale": "Hexes of 6.5 km, one day per turn",
+ "factions": {
+  "fr": {
+   "name": "Blue Army",
+   "adj": "Blue",
+   "army": "Blue Army",
+   "color": "#24407c",
+   "light": "#8ea6d8",
+   "commander": "You",
+   "marchHours": 8,
+   "deployHours": 2,
+   "orders": 6,
+   "forage": 1.2,
+   "breakPoint": 0.42,
+   "spies": 0.7,
+   "home": "s"
+  },
+  "pr": {
+   "name": "White Army",
+   "adj": "White",
+   "army": "White Army",
+   "color": "#4a4d52",
+   "light": "#c9c4b4",
+   "commander": "The umpires",
+   "marchHours": 6.5,
+   "deployHours": 3,
+   "orders": 4,
+   "forage": 0.7,
+   "breakPoint": 0.36,
+   "spies": 0.4,
+   "home": "n"
+  }
+ },
+ "troopTypes": {
+  "fl": {
+   "name": "French line infantry",
+   "arm": "inf",
+   "sprite": "fr_line",
+   "q": 6,
+   "traits": [
+    "elan"
+   ]
+  },
+  "fi": {
+   "name": "French light infantry",
+   "arm": "inf",
+   "sprite": "fr_light",
+   "q": 7,
+   "traits": [
+    "elan",
+    "skirmish"
+   ]
+  },
+  "fh": {
+   "name": "French hussars",
+   "arm": "cav",
+   "sprite": "fr_huss",
+   "q": 6,
+   "traits": [
+    "light",
+    "impetuous"
+   ]
+  },
+  "fr": {
+   "name": "French dragoons",
+   "arm": "cav",
+   "sprite": "fr_drag",
+   "q": 5,
+   "traits": []
+  },
+  "f8": {
+   "name": "French foot artillery (8- and 6-pdr)",
+   "arm": "art",
+   "sprite": "fr_foot_art",
+   "q": 6,
+   "traits": []
+  },
+  "f12": {
+   "name": "French 12-pounders",
+   "arm": "art",
+   "sprite": "fr_foot_art",
+   "q": 6,
+   "traits": [
+    "heavygun"
+   ]
+  },
+  "pm": {
+   "name": "Prussian musketeers",
+   "arm": "inf",
+   "sprite": "pr_musk",
+   "q": 5,
+   "traits": [
+    "rigid"
+   ]
+  },
+  "pg": {
+   "name": "Prussian grenadiers",
+   "arm": "inf",
+   "sprite": "pr_gren",
+   "q": 6,
+   "traits": [
+    "rigid",
+    "grenadier"
+   ]
+  },
+  "pf": {
+   "name": "Prussian fusiliers",
+   "arm": "inf",
+   "sprite": "pr_fus",
+   "q": 6,
+   "traits": [
+    "skirmish"
+   ]
+  },
+  "ph": {
+   "name": "Prussian hussars",
+   "arm": "cav",
+   "sprite": "pr_huss",
+   "q": 7,
+   "traits": [
+    "light"
+   ]
+  },
+  "pc": {
+   "name": "Prussian cuirassiers",
+   "arm": "cav",
+   "sprite": "pr_cuir",
+   "q": 6,
+   "traits": [
+    "heavy"
+   ]
+  },
+  "p6": {
+   "name": "Prussian field batteries",
+   "arm": "art",
+   "sprite": "pr_foot_art",
+   "q": 5,
+   "traits": []
+  },
+  "ga": {
+   "name": "Garrison infantry",
+   "arm": "inf",
+   "sprite": "pr_musk",
+   "q": 3,
+   "traits": [
+    "rigid",
+    "garrison"
+   ]
+  },
+  "gg": {
+   "name": "Fortress guns",
+   "arm": "art",
+   "sprite": "pr_foot_art",
+   "q": 4,
+   "traits": [
+    "garrison",
+    "heavygun"
+   ]
+  }
+ },
+ "formations": [
+  {
+   "id": "A",
+   "side": "fr",
+   "corps": "1st Division",
+   "name": "1st Division",
+   "leader": "Morel",
+   "init": 5,
+   "hex": 115,
+   "els": [
+    {
+     "t": "fi",
+     "n": "1st Light",
+     "m": 1800
+    },
+    {
+     "t": "fl",
+     "n": "1st Line",
+     "m": 1900
+    },
+    {
+     "t": "fl",
+     "n": "2nd Line",
+     "m": 1900
+    },
+    {
+     "t": "fl",
+     "n": "3rd Line",
+     "m": 1800
+    },
+    {
+     "t": "f8",
+     "n": "Field battery",
+     "m": 200,
+     "g": 10
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "side": "fr",
+   "corps": "2nd Division",
+   "name": "2nd Division",
+   "leader": "Garnier",
+   "init": 5,
+   "hex": 128,
+   "els": [
+    {
+     "t": "fl",
+     "n": "4th Line",
+     "m": 2000
+    },
+    {
+     "t": "fl",
+     "n": "5th Line",
+     "m": 1900
+    },
+    {
+     "t": "fl",
+     "n": "6th Line",
+     "m": 1900
+    },
+    {
+     "t": "f12",
+     "n": "Heavy battery",
+     "m": 220,
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "side": "fr",
+   "corps": "Cavalry Brigade",
+   "name": "Cavalry Brigade",
+   "leader": "Duval",
+   "init": 5,
+   "hex": 101,
+   "els": [
+    {
+     "t": "fh",
+     "n": "1st Hussars",
+     "m": 700
+    },
+    {
+     "t": "fh",
+     "n": "2nd Hussars",
+     "m": 650
+    },
+    {
+     "t": "fr",
+     "n": "3rd Dragoons",
+     "m": 750
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "side": "pr",
+   "corps": "Lindenau",
+   "name": "Lindenau Division",
+   "leader": "Von Hagen",
+   "init": 3,
+   "hex": 35,
+   "els": [
+    {
+     "t": "pm",
+     "n": "Regiment A",
+     "m": 1600
+    },
+    {
+     "t": "pm",
+     "n": "Regiment B",
+     "m": 1600
+    },
+    {
+     "t": "pg",
+     "n": "Grenadiers",
+     "m": 800
+    },
+    {
+     "t": "p6",
+     "n": "Battery",
+     "m": 150,
+     "g": 8
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "side": "pr",
+   "corps": "Outposts",
+   "name": "Outposts",
+   "leader": "Von Ruhl",
+   "init": 4,
+   "hex": 64,
+   "els": [
+    {
+     "t": "pf",
+     "n": "Fusiliers",
+     "m": 700
+    },
+    {
+     "t": "ph",
+     "n": "Hussars",
+     "m": 600
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "side": "pr",
+   "corps": "Lindenau",
+   "name": "Reserve",
+   "leader": "Von Orff",
+   "init": 2,
+   "hex": 22,
+   "els": [
+    {
+     "t": "pm",
+     "n": "Regiment C",
+     "m": 1500
+    },
+    {
+     "t": "pc",
+     "n": "Cuirassiers",
+     "m": 700
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "side": "pr",
+   "corps": "Garrisons",
+   "name": "Garrison of Eckstein",
+   "leader": "Commandant",
+   "init": 1,
+   "fixed": true,
+   "hex": 67,
+   "els": [
+    {
+     "t": "ga",
+     "n": "Garrison",
+     "m": 700
+    },
+    {
+     "t": "gg",
+     "n": "Fortress guns",
+     "m": 60,
+     "g": 6
+    }
+   ]
+  }
+ ],
+ "map": {
+  "cols": 14,
+  "rows": 11,
+  "hexKm": 6.5,
+  "terrain": "pppphhhkkkphpppphppphkkphhpppppppppwppppppphppppppppwwpphhppwwppppwwppkkhpwwpppppphhkkhppppppphhkkhhpppphppphkkkppppphhpppphhhpppwwhpppppppppppwwppppppppp",
+  "rivers": [],
+  "riverSides": [
+   [
+    56,
+    2,
+    2
+   ],
+   [
+    56,
+    3,
+    2
+   ],
+   [
+    57,
+    2,
+    2
+   ],
+   [
+    57,
+    3,
+    2
+   ],
+   [
+    58,
+    2,
+    2
+   ],
+   [
+    58,
+    3,
+    2
+   ],
+   [
+    59,
+    2,
+    2
+   ],
+   [
+    59,
+    3,
+    2
+   ],
+   [
+    60,
+    2,
+    2
+   ],
+   [
+    60,
+    3,
+    2
+   ],
+   [
+    61,
+    2,
+    2
+   ],
+   [
+    61,
+    3,
+    2
+   ],
+   [
+    62,
+    2,
+    2
+   ],
+   [
+    62,
+    3,
+    2
+   ],
+   [
+    63,
+    2,
+    2
+   ],
+   [
+    63,
+    3,
+    2
+   ],
+   [
+    64,
+    2,
+    2
+   ],
+   [
+    64,
+    3,
+    2
+   ],
+   [
+    65,
+    2,
+    2
+   ],
+   [
+    65,
+    3,
+    2
+   ],
+   [
+    66,
+    2,
+    2
+   ],
+   [
+    66,
+    3,
+    2
+   ],
+   [
+    67,
+    2,
+    2
+   ],
+   [
+    67,
+    3,
+    2
+   ],
+   [
+    68,
+    2,
+    2
+   ],
+   [
+    68,
+    3,
+    2
+   ],
+   [
+    69,
+    2,
+    2
+   ],
+   [
+    69,
+    3,
+    2
+   ]
+  ],
+  "roads": [
+   [
+    128,
+    115
+   ],
+   [
+    115,
+    101
+   ],
+   [
+    101,
+    88
+   ],
+   [
+    88,
+    75
+   ],
+   [
+    75,
+    62
+   ],
+   [
+    62,
+    49
+   ],
+   [
+    49,
+    35
+   ],
+   [
+    35,
+    22
+   ],
+   [
+    101,
+    102
+   ],
+   [
+    102,
+    103
+   ],
+   [
+    103,
+    90
+   ],
+   [
+    90,
+    77
+   ],
+   [
+    77,
+    64
+   ],
+   [
+    64,
+    51
+   ],
+   [
+    51,
+    37
+   ],
+   [
+    37,
+    22
+   ],
+   [
+    77,
+    78
+   ],
+   [
+    78,
+    79
+   ],
+   [
+    79,
+    66
+   ],
+   [
+    66,
+    67
+   ],
+   [
+    62,
+    77
+   ]
+  ],
+  "bridges": [
+   [
+    75,
+    62
+   ],
+   [
+    77,
+    64
+   ],
+   [
+    79,
+    66
+   ]
+  ],
+  "towns": [
+   {
+    "id": "suedheim",
+    "hex": 128,
+    "name": "Südheim",
+    "size": 2,
+    "owner": "fr",
+    "vp": 5,
+    "depot": true,
+    "base": true
+   },
+   {
+    "id": "kreuzhof",
+    "hex": 101,
+    "name": "Kreuzhof",
+    "size": 1,
+    "owner": "fr",
+    "vp": 0
+   },
+   {
+    "id": "brueckenau",
+    "hex": 75,
+    "name": "Altbrück",
+    "size": 1,
+    "owner": "pr",
+    "vp": 5
+   },
+   {
+    "id": "furth",
+    "hex": 77,
+    "name": "Furthof",
+    "size": 1,
+    "owner": "pr",
+    "vp": 5
+   },
+   {
+    "id": "muehlberg",
+    "hex": 64,
+    "name": "Mühlberg",
+    "size": 1,
+    "owner": "pr",
+    "vp": 5
+   },
+   {
+    "id": "lindenau",
+    "hex": 35,
+    "name": "Lindenau",
+    "size": 2,
+    "owner": "pr",
+    "vp": 30,
+    "depot": true
+   },
+   {
+    "id": "nordhof",
+    "hex": 22,
+    "name": "Nordhof",
+    "size": 1,
+    "owner": "pr",
+    "vp": 10,
+    "depot": true,
+    "base": true
+   },
+   {
+    "id": "eckstein",
+    "hex": 67,
+    "name": "Eckstein",
+    "size": 1,
+    "owner": "pr",
+    "vp": 15,
+    "fort": 2,
+    "depot": true,
+    "base": true
+   }
+  ]
+ },
+ "weather": {
+  "fog": 0,
+  "rain": 0
+ },
+ "ai": {
+  "fr": {
+   "stance": "advance",
+   "goals": [
+    "brueckenau",
+    "furth",
+    "muehlberg",
+    "lindenau",
+    "eckstein",
+    "nordhof"
+   ]
+  },
+  "pr": {
+   "stance": "delay",
+   "goals": [
+    "lindenau",
+    "muehlberg",
+    "nordhof"
+   ],
+   "plan": {
+    "Outposts": [
+     [
+      0,
+      "muehlberg"
+     ],
+     [
+      2,
+      "lindenau"
+     ]
+    ],
+    "Lindenau": [
+     [
+      0,
+      "lindenau"
+     ]
+    ]
+   }
+  }
+ },
+ "victory": {
+  "attacker": "fr",
+  "levels": [
+   [
+    55,
+    "Blue wins the exercise"
+   ],
+   [
+    35,
+    "A drawn exercise"
+   ],
+   [
+    -999,
+    "White wins the exercise"
+   ]
+  ],
+  "lossPoint": 500
+ },
+ "history": {
+  "articles": [
+   {
+    "title": "About this exercise",
+    "text": "The Linde, its towns and both armies are invented. The troop types are taken from the campaign of 1806 so that what you learn here applies there.",
+    "src": []
+   }
+  ],
+  "days": [],
+  "leaders": []
+ },
+ "sources": {},
+ "credits": "Fictional map."
+}
