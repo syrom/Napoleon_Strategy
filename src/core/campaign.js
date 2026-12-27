@@ -200,7 +200,9 @@ export function score(camp, s) { // from the attacker's point of view
   const A = camp.victory.attacker, D = camp.enemy(A), per = camp.victory.lossPoint || 1000, towns = camp.map.towns.reduce((n, t) => n + (s.towns[t.id].owner === A ? t.vp : 0), 0), won = Math.round((s.dead[D] + s.strag[D] * .5) / per), lost = Math.round((s.dead[A] + s.strag[A] * .5) / per);
   return { towns, won, lost, total: towns + won - lost };
 }
-export function verdict(camp, s) { const v = score(camp, s).total; let i = camp.victory.levels.findIndex(l => v >= l[0]); if (i < 0) i = camp.victory.levels.length - 1; return { i, text: camp.victory.levels[i][1], side: i < camp.victory.levels.length / 2 - .5 ? camp.victory.attacker : i > camp.victory.levels.length / 2 - .5 ? camp.enemy(camp.victory.attacker) : null }; }
+/** The victory table that applies: a campaign may give the player of one side a table of its own. */
+export const victoryLevels = (camp, side) => camp.victory.sides?.[side] || camp.victory.levels;
+export function verdict(camp, s) { const v = score(camp, s).total, L = victoryLevels(camp, s.human), m = L.length / 2 - .5; let i = L.findIndex(l => v >= l[0]); if (i < 0) i = L.length - 1; return { i, text: L[i][1], side: i < m ? camp.victory.attacker : i > m ? camp.enemy(camp.victory.attacker) : null }; }
 export function fieldMen(s, side) { return s.units.reduce((n, u) => n + (u.side === side && !u.fixed ? men(u) : 0), 0); }
 function checkEnd(camp, s) { if (s.over) return; for (const x of camp.map.sides) { const start = camp.formations.reduce((n, f) => n + (f.side === x && !f.fixed ? f.els.reduce((a, e) => a + e.m, 0) : 0), 0); if (fieldMen(s, x) < start * .18) finish(camp, s, 'destroyed', x); } }
-function finish(camp, s, how, side = null) { const v = verdict(camp, s); s.over = { how, side, ...score(camp, s), text: v.text, winner: v.side }; if (how === 'destroyed') { const w = camp.enemy(side), L = camp.victory.levels; s.over.winner = w; s.over.text = w === camp.victory.attacker ? L[0][1] : L[L.length - 1][1]; } }
+function finish(camp, s, how, side = null) { const v = verdict(camp, s); s.over = { how, side, ...score(camp, s), text: v.text, winner: v.side }; if (how === 'destroyed') { const w = camp.enemy(side), L = victoryLevels(camp, s.human); s.over.winner = w; s.over.text = w === camp.victory.attacker ? L[0][1] : L[L.length - 1][1]; } }

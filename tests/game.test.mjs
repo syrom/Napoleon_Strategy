@@ -62,3 +62,18 @@ test('a saved game continues exactly like the original', () => {
 test('the same seed gives the same campaign', () => { const a = play(drill, 5).s, b = play(drill, 5).s; assert.equal(JSON.stringify(a.over), JSON.stringify(b.over)); });
 test('a whole campaign reaches a verdict on every level and for both sides', () => { for (const level of ['easy', 'normal', 'hard']) for (const human of ['fr', 'pr']) { const { s } = play(drill, 3, level, human); assert.ok(s.over?.text); assert.ok(s.units.every(u => C.men(u) >= 0)); } });
 test('the 1806 campaign runs to its end', () => { const { s } = play(jena, 11); assert.ok(s.over); assert.ok(s.battles.length > 3); });
+
+test('each side may have a victory table of its own', () => {
+  const camp = { ...drill, victory: { ...drill.victory, sides: { pr: [[80, 'lost'], [60, 'drawn'], [-999, 'held']] } } }, at = human => { const s = start(camp); s.human = human; return C.verdict(camp, s); }, total = C.score(camp, start(camp)).total; assert.ok(total < 55);
+  const own = drill.victory.levels; camp.victory.sides.pr = [[total + 1, 'lost'], [total, 'drawn'], [-999, 'held']];
+  assert.deepEqual([at('pr').text, at('pr').side], ['drawn', null]); assert.equal(at('fr').text, own[2][1]); assert.equal(at(null).text, own[2][1]);
+  camp.victory.sides.pr = [[total, 'lost'], [total - 5, 'drawn'], [-999, 'held']]; assert.equal(at('pr').side, 'fr');
+});
+test('the victory table never changes the course of a campaign', () => {
+  const other = { ...drill, victory: { ...drill.victory, sides: { pr: [[5, 'lost'], [-999, 'held']] } } }, strip = s => { const c = JSON.parse(JSON.stringify(s)); delete c.over.text; delete c.over.winner; return JSON.stringify(c); };
+  assert.equal(strip(play(drill, 9, 'normal', 'pr').s), strip(play(other, 9, 'normal', 'pr').s));
+});
+test('the check finds faulty victory tables', () => {
+  const raw = JSON.parse(readFileSync(new URL('../campaigns/drill/campaign.json', import.meta.url))), bad = v => validate({ ...raw, victory: { ...raw.victory, ...v } }); const n = validate(raw).length;
+  assert.equal(n, 0); assert.ok(bad({ sides: { xx: raw.victory.levels } }).length); assert.ok(bad({ sides: { pr: [[10, 'a'], [20, 'b']] } }).length); assert.ok(bad({ levels: [] }).length); assert.equal(bad({ sides: { pr: raw.victory.levels } }).length, 0);
+});

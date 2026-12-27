@@ -115,15 +115,43 @@ These values have no direct source. Corrections are welcome.
 
 ## 8. Balance
 
-Computer against computer, 20 campaigns for each setting. The named side was played by the computer in the player's place, so the level's handicaps applied to its opponent. Repeat a row with `node tools/balance.mjs fr easy 20`.
+Computer against computer, 20 campaigns for each French setting and 40 for each Prussian one. The named side was played by the computer in the player's place, so the level's handicaps applied to its opponent. Repeat a row with `node tools/balance.mjs fr easy 20`.
 
 | Player | Level | French points: median (range) | Decisive French | French | Indecisive | Prussian |
 |---|---|---|---|---|---|---|
 | French | Easy | 208 (150–258) | 7 | 11 | 2 | 0 |
 | French | Normal | 203 (154–235) | 3 | 12 | 5 | 0 |
 | French | Difficult | 176 (125–215) | 1 | 8 | 10 | 1 |
-| Prussian | Easy | 187 (137–221) | 2 | 11 | 5 | 2 |
-| Prussian | Normal | 194 (128–247) | 4 | 10 | 5 | 1 |
-| Prussian | Difficult | 202 (157–243) | 6 | 11 | 3 | 0 |
+| Prussian | Easy | 173 (132–235) | 0 | 5 | 3 | 32 |
+| Prussian | Normal | 195 (143–233) | 0 | 8 | 12 | 20 |
+| Prussian | Difficult | 219 (157–248) | 4 | 22 | 6 | 8 |
 
-The levels move the result in the right direction for both sides. The Prussian side is clearly harder: even on easy, the computer in the player's place won only 2 of 20 campaigns. A person will play differently from the computer, and no series with human players has been made yet.
+The French rows use the general victory table, the Prussian rows the table of the Prussian side (docs/RULES.md, section 4).
+
+### What 1806 would score
+
+The Prussian side was hard to win with one table for both: in 60 campaigns the computer in the player's place won 3. The Prussian player therefore has levels of his own. The yardstick is the real campaign up to 21 October, counted by the rules of the game.
+
+| Item | Low count | High count | Basis |
+|---|---|---|---|
+| Towns | 208 | 306 | Low: only towns the sources below place in French hands. High: every town on the map except Magdeburg |
+| Prussian and Saxon losses | +55 | +68 | Low: 49,266 men, without the garrison of Erfurt, many of whom were wounded from the battles and would count twice. High: with 12,000 men at Erfurt |
+| French losses | −15 | −15 | 13,572 men |
+| **French points** | **248** | **359** | |
+
+- Losses: [Schleiz, 566 men](https://waratlas.app/campaign/jena-1806/); [Saalfeld, 2,700 against 172](https://en.wikipedia.org/wiki/Battle_of_Saalfeld); [Jena and Auerstedt, 41,000 against 12,600](https://en.wikipedia.org/wiki/Battle_of_Jena–Auerstedt); [Halle, 5,000 against 800](https://en.wikipedia.org/wiki/Battle_of_Halle); [Erfurt, about 12,000](https://en.wikipedia.org/wiki/Capitulation_of_Erfurt).
+- Towns in the low count: the seven French places at the start (30 points); Erfurt, Weimar, Jena, Apolda, Auerstedt, Kösen, Naumburg, Weißenfels, Merseburg, Halle, Leipzig, Wittenberg, Dessau, Bernburg, Halberstadt, Nordhausen, Sondershausen, Langensalza, Saalfeld, Schleiz, Gera, Hof.
+- Leipzig fell on [18 October](https://collections.louvre.fr/ark:/53355/cl020212345). Soult and Ney passed Sondershausen and Nordhausen, reached Halberstadt on 19 and 20 October, and Bernadotte was at Bernburg on 19 October ([Clausewitz, translated by Lanza](http://www.clausewitzstudies.org/readings/1806/Clausewitz-ExcerptsFromNotesOnPrussia1806.pdf)). Murat went from Erfurt by [Langensalza](https://dn790003.ca.archive.org/0/items/joachimmuratmars00atteuoft/joachimmuratmars00atteuoft.pdf). Davout reached Wittenberg on [20 October](https://www.napoleon-series.org/military-info/Despeche/Depesche7_english.pdf).
+- Not in the low count: Kulmbach, where Bavarians held the town from 10 October but [the fortress resisted until 25 November](https://www.napoleon-series.org/military-information/organization-strategy-tactics/our-allies-the-bavarians-appendix-ii-capitulation-of-the-fortress-of-plassenburg/), and all places without a source for their occupation.
+
+### How the Prussian levels were set
+
+History alone is no useful target. No computer-played campaign with the Prussian side in the player's place came near the high count, and none passed 248, so “better than 1806” would be won nearly every time. The levels join both measures:
+
+- 240 or more, about the low count of history: decisive French victory
+- below 195, near the middle of the games on normal: Prussian victory
+- below 165, reached in about one game in six on normal: decisive Prussian victory
+
+They were set on 60 campaigns (seeds from 5000) and then checked on 120 others (seeds from 7000), which are the ones in the table. Prussia won 32 of 40 on easy, 20 of 40 on normal and 8 of 40 on difficult. Repeat a row with `node tools/balance.mjs pr easy 40 7000`.
+
+A person will play differently from the computer, and no series with human players has been made yet.

@@ -124,7 +124,11 @@ const campaign = {
     pr: { stance: 'delay', plan: { // [day, town]: where each command gathers from that day on
       'Main Army': [[0, 'erfurt'], [2, 'weimar'], [4, 'auerstedt'], [6, 'naumburg'], [8, 'halle']], 'Reserve Corps': [[0, 'weimar'], [3, 'apolda'], [5, 'auerstedt'], [7, 'freyburg'], [9, 'halle']], 'Hohenlohe': [[0, 'kahla'], [3, 'jena'], [7, 'weimar'], [9, 'halle']], 'Rüchel': [[0, 'erfurt'], [3, 'weimar'], [8, 'halle']], 'Weimar': [[2, 'erfurt'], [5, 'weimar'], [8, 'halle']], 'Württemberg': [[0, 'halle'], [9, 'dessau']] }, goals: ['jena', 'naumburg', 'weimar', 'erfurt', 'halle', 'leipzig', 'saalfeld', 'magdeburg'], hold: { e1: 2, e2: 2 }, fallback: ['halle', 'magdeburg'] },
   },
-  victory: { attacker: 'fr', levels: [[215, 'Decisive French victory'], [180, 'French victory'], [150, 'Indecisive campaign'], [120, 'Prussian victory'], [-999, 'Decisive Prussian victory']], historic: 'By 20 October 1806 the French held the line of the Elbe at Wittenberg and Dessau, Erfurt had capitulated and Hohenlohe’s remnants were entering Magdeburg.', lossPoint: 900 },
+  victory: { attacker: 'fr', levels: [[215, 'Decisive French victory'], [180, 'French victory'], [150, 'Indecisive campaign'], [120, 'Prussian victory'], [-999, 'Decisive Prussian victory']],
+    // The Prussian player is measured against 1806, not against an even war; derivation in docs/RESEARCH.md, section 8.
+    sides: { pr: [[240, 'Decisive French victory'], [210, 'French victory'], [195, 'Indecisive campaign'], [165, 'Prussian victory'], [-999, 'Decisive Prussian victory']] },
+    notes: { pr: 'You face the stronger army, so your goal is to do clearly better than Prussia did in 1806. By the rules of this game the French reached some 250 to 360 points then, depending on which small towns are counted.' },
+    historic: 'By 20 October 1806 the French held the line of the Elbe at Wittenberg and Dessau, Erfurt had capitulated and Hohenlohe’s remnants were entering Magdeburg. By the rules of this game that is worth some 250 to 360 French points.', lossPoint: 900 },
   history, sources: S,
   credits: 'Relief: Terrain Tiles (AWS Open Data; SRTM, EU-DEM and others). Woods: © ESA WorldCover project 2021, CC BY 4.0, contains modified Copernicus Sentinel data. Rivers and places: © OpenStreetMap contributors, ODbL.',
 };
