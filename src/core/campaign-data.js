@@ -22,6 +22,12 @@ export function validate(d) { // returns a list of readable problems, empty when
   const T = d.troopTypes || {}; for (const [k, t] of Object.entries(T)) { need(['inf', 'cav', 'art'].includes(t.arm), `Troop type ${k}: "arm" must be inf, cav or art.`); need(t.q >= 1 && t.q <= 10, `Troop type ${k}: quality "q" must be 1 to 10.`); for (const x of t.traits || []) need(TRAITS[x], `Troop type ${k}: unknown trait "${x}".`); }
   const F = new Set(); need(Array.isArray(d.formations) && d.formations.length, '"formations" is empty.');
   for (const f of d.formations || []) { need(f.id && !F.has(f.id), `Formation id ${f.id} is missing or used twice.`); F.add(f.id); need(sides.includes(f.side), `Formation ${f.id}: unknown side.`); need(hex(f.hex) || tid.has(f.hex), `Formation ${f.id}: start hex is not on the map.`); need(Array.isArray(f.els) && f.els.length, `Formation ${f.id} has no troops.`); for (const x of f.els || []) { need(T[x.t], `Formation ${f.id}: unknown troop type "${x.t}".`); need(x.m > 0, `Formation ${f.id}: "${x.n}" has no men.`); } }
+  const V = d.victory || {}, table = (L, w) => {
+    const ok = Array.isArray(L) && L.length > 1 && L.every(l => Array.isArray(l) && Number.isFinite(l[0]) && typeof l[1] === 'string');
+    need(ok, `${w} must list at least two entries [points, text].`); need(!ok || L.every((l, i) => !i || l[0] < L[i - 1][0]), `${w} must run from the highest number of points to the lowest.`);
+  };
+  need(sides.includes(V.attacker), '"victory.attacker" must name one of the sides.'); table(V.levels, '"victory.levels"');
+  for (const [k, L] of Object.entries(V.sides || {})) { need(sides.includes(k), `"victory.sides" names an unknown side "${k}".`); table(L, `"victory.sides.${k}"`); }
   if (m.fine) need(m.fine.data && m.fine.cols >= 24 && m.fine.rows >= 20, '"map.fine" is incomplete.');
   return e;
 }

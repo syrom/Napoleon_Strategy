@@ -159,13 +159,17 @@ Some of the lost men return to the ranks: 30% for the winner, 18% for the loser.
 
 In 1806 the French score the points of every town they hold at the end, plus one for each 900 men the enemy lost, minus one for each 900 of their own. Stragglers count half.
 
-| French points | Result |
-|---|---|
-| 215 or more | Decisive French victory |
-| 180 to 214 | French victory |
-| 150 to 179 | Indecisive campaign |
-| 120 to 149 | Prussian victory |
-| below 120 | Decisive Prussian victory |
+What a score means depends on the side you play. The Prussian player is measured against 1806, not against an even war.
+
+| Result | You play the French | You play the Prussians |
+|---|---|---|
+| Decisive French victory | 215 or more | 240 or more |
+| French victory | 180 to 214 | 210 to 239 |
+| Indecisive campaign | 150 to 179 | 195 to 209 |
+| Prussian victory | 120 to 149 | 165 to 194 |
+| Decisive Prussian victory | below 120 | below 165 |
+
+All points are French points. The levels change only the verdict, never the rules or the computer's play. The real campaign would score some 250 to 360 points ([derivation](RESEARCH.md#8-balance)).
 
 The campaign ends early when a field army has fallen below 18% of its first strength.
 

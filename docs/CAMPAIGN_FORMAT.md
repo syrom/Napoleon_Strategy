@@ -20,7 +20,7 @@ The file is checked on import, and problems are listed in plain words. `campaign
 | `map` | The theatre |
 | `weather` | `fog` and `rain` as daily chances; `fixed` sets single days, such as `{"6": {"fog": 10}}` for fog until 10:00 on day 7 |
 | `ai` | Plans of the computer per side |
-| `victory` | `attacker`, `levels`, `lossPoint`, `historic` |
+| `victory` | `attacker`, `levels`, `lossPoint`, `historic`; optional `sides`, `notes` |
 | `history` | `articles`, `days`, `leaders` for the Historical Facts section |
 | `sources`, `credits` | Links and licences shown in the game |
 
@@ -70,6 +70,15 @@ Without `fine` the game invents battlefields that fit the terrain. Without `back
 ## Victory
 
 `levels` lists `[points, text]` from the best result of the attacker to the worst; the last one should be `-999`. The upper half counts as a victory of the attacker, the lower half as one of the defender, and a middle level as a draw. Run `npm run simulate` to see typical scores before you set them.
+
+`sides` is optional and gives the player of one side a table of his own. A side without an entry uses `levels`. The points are still those of the attacker, and the order still runs from his best result to his worst. `notes` holds one optional sentence per side for the briefing.
+
+```json
+"sides": { "pr": [[240, "Decisive French victory"], [195, "Indecisive campaign"], [-999, "Prussian victory"]] },
+"notes": { "pr": "You face the stronger army." }
+```
+
+The table changes only the verdict. Rules and computer play do not read it.
 
 ## How the 1806 module was made
 
