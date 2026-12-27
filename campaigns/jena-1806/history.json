@@ -1,0 +1,208 @@
+{
+ "articles": [
+  {
+   "title": "Why war in 1806?",
+   "text": "After Austerlitz a Franco-Prussian alliance was signed on 15 December 1805. The Confederation of the Rhine followed on 12 July 1806, and the Holy Roman Empire was dissolved on 6 August. A fourth coalition of Britain, Russia, Prussia, Sweden and Portugal took shape on 6 October. Napoleon had kept the Grande Armée in Germany, so it stood ready in Franconia when the Prussian ultimatum expired. Russia was too far away to help in time.",
+   "src": [
+    "https://www.napoleon-empire.org/en/battles/campaign-prussia-1806-day-by-day.php"
+   ]
+  },
+  {
+   "title": "Two armies, two systems",
+   "text": "The Grande Armée marched as self-contained corps under marshals, each able to hold an enemy until its neighbours arrived. The Prussian and Saxon army was split between Brunswick, Hohenlohe and Rüchel on a front of about 145 km from Eisenach to Hof. Clausewitz, who served in the campaign, later criticised the forces left behind in garrisons and detachments: of about 200,000 men on paper, 150,000 should have stood in the theatre, and fewer did.",
+   "src": [
+    "https://waratlas.app/campaign/jena-1806/",
+    "http://www.clausewitzstudies.org/readings/1806/Clausewitz-ExcerptsFromNotesOnPrussia1806.pdf"
+   ]
+  },
+  {
+   "title": "The bataillon carré",
+   "text": "Napoleon did not know where the enemy stood. He sent about 180,000 men through the Franconian Forest in three columns a day’s march apart: Soult and Ney on the right by Hof, Bernadotte, Davout, the cavalry and the Guard in the centre from Kronach, Lannes and Augereau on the left from Coburg. Whichever column met the enemy first was to hold while the others closed in. The start positions of this campaign reproduce that formation.",
+   "src": [
+    "https://waratlas.app/campaign/jena-1806/",
+    "http://archive.org/stream/campaignofjena18025230mbp/campaignofjena18025230mbp_djvu.txt"
+   ]
+  },
+  {
+   "title": "Jena, 14 October 1806",
+   "text": "During the night Lannes’s men hauled guns up a steep track to the Landgrafenberg. At about 6 a.m., in dense fog, they attacked Tauentzien between Closewitz and Lützeroda. In mid-morning Grawert’s infantry deployed in the open before Vierzehnheiligen and exchanged volleys with skirmishers in the village for over two hours. At about 1 p.m. Napoleon sent the whole line forward with Soult and Augereau on the flanks, and Murat’s cavalry turned the retreat into a flight. Rüchel’s 15,000 men arrived in time to be broken in their turn.",
+   "src": [
+    "https://waratlas.app/campaign/jena-1806/",
+    "https://www.napoleon-series.org/military-info/battles/1806/PrussianLight/c_prussianlight3.html"
+   ]
+  },
+  {
+   "title": "Auerstedt, the same morning",
+   "text": "About 20 km to the north, Davout’s single corps of some 26,000 men met the main Prussian army head-on near Hassenhausen. Gudin held the village while Friant and Morand came up division by division. The Duke of Brunswick was mortally wounded shortly before 10 a.m. and nobody replaced him. By noon the Prussian centre was back across the Lissbach, and the King ordered the retreat without using his reserve.",
+   "src": [
+    "https://waratlas.app/campaign/jena-1806/",
+    "https://en.wikipedia.org/wiki/Battle_of_Auerstedt"
+   ]
+  },
+  {
+   "title": "The corps that missed both battles",
+   "text": "Bernadotte’s I Corps marched by Dornburg between the two battlefields and reached Apolda in the late afternoon without firing a shot. He was heavily criticised, but Napoleon did not punish him. In the game this appears as a low initiative rating: his divisions seldom march to the sound of the guns on their own.",
+   "src": [
+    "https://waratlas.app/campaign/jena-1806/",
+    "https://en.wikipedia.org/wiki/Bernadotte"
+   ]
+  },
+  {
+   "title": "Pursuit and collapse",
+   "text": "Murat reached Erfurt on 15 October, and between 10,000 and 12,000 men with 65 guns surrendered there. On 17 October Bernadotte stormed the Saale bridges at Halle and broke Württemberg’s Reserve, which lost about 5,000 men. Davout took the bridge at Wittenberg on 20 October and Lannes the one at Dessau. Hohenlohe reached Magdeburg the same day and left about 25,000 men in the fortress. Napoleon entered Berlin on 27 October.",
+   "src": [
+    "https://waratlas.app/campaign/jena-1806/",
+    "https://en.wikipedia.org/wiki/Capitulation_of_Erfurt",
+    "https://en.wikipedia.org/wiki/Battle_of_Halle"
+   ]
+  },
+  {
+   "title": "What the game simplifies",
+   "text": "Strengths per regiment are rounded from published division totals, and Prussian regiments use the standard strengths given by the Treuenfeld order of battle. The garrisons of the Plassenburg, Wittenberg, Kronach and Königshofen are estimates. Woods and villages come from present-day data, so some places are larger or newer than in 1806. Roads are schematic links between towns.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle",
+    "https://groups.google.com/g/rec.games.miniatures.historical/c/OCwrKfmRlWA"
+   ]
+  }
+ ],
+ "days": [
+  [
+   "1806-10-08",
+   "The Grande Armée crosses the Saxon frontier in three columns. Murat’s light cavalry takes the Saale bridge at Saalburg.",
+   "https://waratlas.app/campaign/jena-1806/"
+  ],
+  [
+   "1806-10-09",
+   "First action of the war at Schleiz: Drouet’s division and Murat’s cavalry push Tauentzien back to Auma.",
+   "https://waratlas.app/campaign/jena-1806/"
+  ],
+  [
+   "1806-10-10",
+   "Lannes breaks Prince Louis Ferdinand’s advance guard at Saalfeld. The prince is killed near Wöhlsdorf.",
+   "https://waratlas.app/campaign/jena-1806/"
+  ],
+  [
+   "1806-10-11",
+   "Napoleon reaches Auma and rides on towards Gera, finding no enemy there.",
+   "https://www.napoleon-empire.org/en/battles/campaign-prussia-1806-day-by-day.php"
+  ],
+  [
+   "1806-10-12",
+   "Napoleon wheels the army left to the Saale. Davout and Bernadotte reach Naumburg; the Prussians decide to retreat north.",
+   "https://waratlas.app/campaign/jena-1806/"
+  ],
+  [
+   "1806-10-13",
+   "Lannes takes Jena and climbs the Landgrafenberg. Napoleon arrives in the afternoon and bivouacs on the Windknollen.",
+   "https://www.napoleon-empire.org/en/battles/campaign-prussia-1806-day-by-day.php"
+  ],
+  [
+   "1806-10-14",
+   "Double battle: Napoleon beats Hohenlohe and Rüchel at Jena, Davout beats the main army at Auerstedt.",
+   "https://waratlas.app/campaign/jena-1806/"
+  ],
+  [
+   "1806-10-15",
+   "Murat reaches Erfurt. Napoleon moves his headquarters to Weimar.",
+   "https://www.napoleon-empire.org/en/battles/campaign-prussia-1806-day-by-day.php"
+  ],
+  [
+   "1806-10-16",
+   "Erfurt capitulates with 10,000 to 12,000 men and 65 guns.",
+   "https://en.wikipedia.org/wiki/Capitulation_of_Erfurt"
+  ],
+  [
+   "1806-10-17",
+   "Bernadotte storms Halle and defeats Württemberg’s Reserve.",
+   "https://en.wikipedia.org/wiki/Battle_of_Halle"
+  ],
+  [
+   "1806-10-18",
+   "Napoleon crosses the battlefield of Rossbach and sleeps at Merseburg.",
+   "https://www.napoleon-empire.org/en/battles/campaign-prussia-1806-day-by-day.php"
+  ],
+  [
+   "1806-10-19",
+   "Headquarters moves to Halle.",
+   "https://www.napoleon-empire.org/en/battles/campaign-prussia-1806-day-by-day.php"
+  ],
+  [
+   "1806-10-20",
+   "Davout takes the Elbe bridge at Wittenberg, Lannes the one at Dessau. Hohenlohe reaches Magdeburg.",
+   "https://waratlas.app/campaign/jena-1806/"
+  ],
+  [
+   "1806-10-21",
+   "Napoleon enters Dessau. The road to Berlin is open.",
+   "https://www.napoleon-empire.org/en/battles/campaign-prussia-1806-day-by-day.php"
+  ]
+ ],
+ "leaders": [
+  [
+   "Napoleon",
+   "fr",
+   "Emperor of the French and commander in chief. In the week before the battle he covered the advance from Bamberg to Jena in seven days.",
+   "https://www.napoleon-empire.org/en/battles/campaign-prussia-1806-day-by-day.php"
+  ],
+  [
+   "Davout",
+   "fr",
+   "III Corps, 28,936 men. Beat the main Prussian army with one corps at Auerstedt.",
+   "https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle"
+  ],
+  [
+   "Lannes",
+   "fr",
+   "V Corps, 21,744 men. Won at Saalfeld and opened the battle of Jena.",
+   "https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle"
+  ],
+  [
+   "Soult",
+   "fr",
+   "IV Corps, 28,960 men, the largest corps of the army.",
+   "https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle"
+  ],
+  [
+   "Bernadotte",
+   "fr",
+   "I Corps, 21,163 men. Missed Jena and Auerstedt, stormed Halle three days later.",
+   "https://en.wikipedia.org/wiki/Battle_of_Halle"
+  ],
+  [
+   "Murat",
+   "fr",
+   "Reserve Cavalry, 19,629 men and 26 guns.",
+   "https://en.wikipedia.org/wiki/Battle_of_Jena%E2%80%93Auerstedt_order_of_battle"
+  ],
+  [
+   "Brunswick",
+   "pr",
+   "Field Marshal and commander of the main army. Mortally wounded at Auerstedt.",
+   "https://waratlas.app/campaign/jena-1806/"
+  ],
+  [
+   "Hohenlohe",
+   "pr",
+   "Led the Prussian and Saxon army at Jena and later the retreat to Magdeburg.",
+   "https://waratlas.app/campaign/jena-1806/"
+  ],
+  [
+   "Louis Ferdinand",
+   "pr",
+   "Prince of Prussia, commander of Hohenlohe’s advance guard. Killed at Saalfeld on 10 October.",
+   "https://waratlas.app/campaign/jena-1806/"
+  ],
+  [
+   "Blücher",
+   "pr",
+   "Led the advance guard at Auerstedt. Surrendered near Lübeck on 7 November after the longest retreat of the war.",
+   "https://waratlas.app/campaign/jena-1806/"
+  ],
+  [
+   "Rüchel",
+   "pr",
+   "Brought 15,000 men from Weimar to Kapellendorf when Jena was already lost.",
+   "https://waratlas.app/campaign/jena-1806/"
+  ]
+ ]
+}

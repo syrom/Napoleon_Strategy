@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { validate } from '../src/core/campaign-data.js';
+import * as C from '../src/core/campaign.js';
+import * as B from '../src/core/battle.js';
+import { supplyMap } from '../src/core/supply.js';
+import { seenHexes, knownIds } from '../src/core/recon.js';
+import { CAMP } from '../src/core/rules.js';
+import { load, play } from '../tools/simulate.mjs';
+
+const JENA = 'campaigns/jena-1806/campaign.json', DRILL = 'campaigns/drill/campaign.json';
+const jena = await load(JENA), drill = await load(DRILL);
+const start = (camp, o = {}) => C.newGame(camp, { human: 'fr', level: 'normal', seed: 7, ...o });
+/** A drill battle whose first units serve as test pieces on open ground. */
+function field() {
+  const s = start(drill), hex = drill.town.lindenau.hex, at = drill.map.grid.nb(hex, 3);
+  for (const u of s.units) if (u.id === 'A' || u.id === 'C') { u.hex = at; u.order = 'B'; } else if (u.id === 'D') { u.hex = hex; u.order = 'B'; }
+  s.weather = { fog: 0, rain: false }; s.orders.fr = 9; assert.ok(C.attack(drill, s, hex, ['A', 'C'])); return C.openBattle(drill, s);
+}
+function duel(b, a, d) { // place two units next to each other on open, level ground, defender facing the attacker
+  for (const u of b.units) u.i = -1;
+  for (let i = 0; i < B.BG.n; i++) { const j = B.BG.nb(i, 0); if (j < 0 || b.cover[i] !== '.' || b.cover[j] !== '.' || b.lvl[i] !== b.lvl[j]) continue; a.i = i; d.i = j; a.d = 0; d.d = 3; return; }
+  throw new Error('no open ground');
+}
+
+test('both campaign modules pass validation', () => { for (const f of [JENA, DRILL]) assert.deepEqual(validate(JSON.parse(readFileSync(f))), []); });
+test('a broken module is refused with readable reasons', () => { const d = JSON.parse(readFileSync(DRILL)); delete d.formations; d.map.towns[0].hex = 1e6; const e = validate(d); assert.ok(e.length >= 2); assert.ok(e.every(x => typeof x === 'string')); });
+test('core contains no campaign names', () => { for (const f of ['campaign', 'campaign-ai', 'battle', 'battle-ai', 'battlefield', 'supply', 'recon', 'rules']) assert.doesNotMatch(readFileSync(`src/core/${f}.js`, 'utf8'), /Jena|Erfurt|Davout|Napoleon|Brunswick/); });
+
+test('cavalry outmarches infantry, battle order is slower than march order', () => {
+  const s = start(jena), inf = s.units.find(u => u.side === 'fr' && !u.fixed && !C.mounted(jena, u)), cost = u => [...C.reach(jena, s, u).values()].length;
+  const column = cost(inf); inf.order = 'B'; assert.ok(cost(inf) < column);
+  const cav = s.units.find(u => u.side === 'fr' && C.mounted(jena, u)); cav.hex = inf.hex; inf.order = 'M'; assert.ok(cost(cav) > column);
+});
+test('forming battle order costs hours', () => { const s = start(jena), u = s.units.find(x => x.side === 'fr' && !x.fixed && !C.mounted(jena, x)); assert.notEqual(u.order, 'B'); const h = u.used; assert.ok(C.setOrder(jena, s, u, 'B')); assert.equal(u.used - h, jena.factions.fr.deployHours); });
+test('mountains take longer than plains, rivers without bridge cost hours', () => {
+  const s = start(jena), u = s.units.find(x => x.side === 'fr' && !x.fixed && !C.mounted(jena, x)), G = jena.map.grid, T = jena.map.terrain; s.weather = { fog: 0, rain: false }; let p = [], m = [];
+  const roads = new Set(jena.map.roads.map(([a, b]) => Math.min(a, b) + ',' + Math.max(a, b)));
+  for (let i = 0; i < G.n; i++) for (let k = 0; k < 6; k++) { const j = G.nb(i, k); if (j < 0 || roads.has(Math.min(i, j) + ',' + Math.max(i, j))) continue; const h = C.stepHours(jena, s, u, i, j); if (Number.isFinite(h)) (T[j] === 'p' ? p : T[j] === 'm' ? m : []).push(h); }
+  assert.ok(Math.min(...m) > Math.min(...p)); assert.ok(Math.max(...p) >= Math.min(...p) + 5);
+});
+
+test('an enemy fortress closes the hexes around it until it is masked', () => {
+  const s = start(drill), t = drill.town.eckstein, G = drill.map.grid, ring = G.within(t.hex, 1).filter(i => i !== t.hex); for (const u of s.units) if (u.side === 'pr' && !u.fixed) u.hex = drill.town.nordhof.hex;
+  const open = () => { const m = supplyMap(drill, s, 'fr'); return ring.filter(i => m.has(i)).length; }; const before = open();
+  const a = s.units.find(u => u.id === 'A'), side = ring.find(i => G.dist(i, drill.town.suedheim.hex) === Math.min(...ring.map(j => G.dist(j, drill.town.suedheim.hex)))); assert.ok(C.men(a) >= CAMP.maskMen); a.hex = side; assert.ok(open() > before, `${before} -> ${open()}`);
+});
+test('fog of war: the player starts without knowing distant enemies', () => { const s = start(jena), known = knownIds(s, 'fr'), foes = s.units.filter(u => u.side === 'pr' && !u.fixed); assert.ok(foes.some(u => !known.has(u.id))); assert.ok(seenHexes(jena, s, 'fr').size < jena.map.grid.n / 2); });
+test('patrols extend the view', () => { const s = start(jena), u = s.units.find(x => x.side === 'fr' && C.isLight(jena, x) >= 350 && !x.fixed), n = seenHexes(jena, s, 'fr').size; assert.ok(C.patrol(jena, s, u)); assert.ok(seenHexes(jena, s, 'fr').size > n); });
+
+test('stone, scissors, paper: cavalry beats line, square beats cavalry, guns beat squares', () => {
+  const b = field(), cav = b.units.find(u => B.arm(b, u) === 'cav' && u.side === 'fr'), foe = b.units.find(u => B.arm(b, u) === 'inf' && u.side === 'pr'), gun = b.units.find(u => B.arm(b, u) === 'art' && u.side === 'fr');
+  duel(b, cav, foe); cav.f = 'chg'; cav.mp = 6; foe.m = foe.m0 = 1000; foe.f = 'line'; const line = B.odds(b, cav, foe); foe.f = 'sq'; const sq = B.odds(b, cav, foe); const val = o => typeof o === 'number' ? o : o.r ?? o.ratio; assert.ok(val(line) > val(sq) * 2, `${JSON.stringify(line)} ${JSON.stringify(sq)}`); assert.ok(val(sq) < 1);
+  duel(b, gun, foe); gun.f = 'unl'; const hit = f => { foe.f = f; const e = B.fireEstimate(b, gun, foe); return typeof e === 'number' ? e : e.loss ?? e.n; }; assert.ok(hit('sq') > hit('line') * 1.5);
+});
+test('troops in battle order may be placed before the first shot', () => { const b = field(), u = b.units.find(x => x.side === 'fr' && x.ready && x.i >= 0); assert.equal(b.phase, 'deploy'); const to = [...B.deployCells(b, u)].find(i => i !== u.i && !B.unitAt(b, i)); assert.ok(B.deployTo(b, u, to)); assert.equal(u.i, to); });
+
+test('a saved game continues exactly like the original', () => {
+  const a = start(jena), run = s => { for (let i = 0; i < 2; i++) C.endPhase(jena, s); return JSON.stringify(s); }, copy = JSON.parse(JSON.stringify(a)); assert.equal(run(copy), run(a));
+});
+test('the same seed gives the same campaign', () => { const a = play(drill, 5).s, b = play(drill, 5).s; assert.equal(JSON.stringify(a.over), JSON.stringify(b.over)); });
+test('a whole campaign reaches a verdict on every level and for both sides', () => { for (const level of ['easy', 'normal', 'hard']) for (const human of ['fr', 'pr']) { const { s } = play(drill, 3, level, human); assert.ok(s.over?.text); assert.ok(s.units.every(u => C.men(u) >= 0)); } });
+test('the 1806 campaign runs to its end', () => { const { s } = play(jena, 11); assert.ok(s.over); assert.ok(s.battles.length > 3); });

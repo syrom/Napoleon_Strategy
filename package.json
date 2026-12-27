@@ -1,0 +1,19 @@
+{
+  "name": "campaigns-of-the-emperor",
+  "version": "1.0.0",
+  "description": "Turn-based Napoleonic campaign game on hex maps with importable campaign modules",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "campaigns": "node tools/build_jena.mjs && node tools/build_drill.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/",
+    "simulate": "node tools/simulate.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/alegreya-sans": "^6.0.1",
+    "@fontsource/im-fell-english": "^6.0.0",
+    "@fontsource/im-fell-english-sc": "^6.0.0",
+    "esbuild": "^0.28.2"
+  }
+}

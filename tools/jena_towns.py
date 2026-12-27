@@ -1,0 +1,43 @@
+# Town table for tools/build_map.py: id -> (OSM name, approximate lon/lat, game attributes)
+# size 1 village / 2 town / 3 city; vp = victory points; fort = fortress level; depot = owner's supply depot; mag = days of stores
+def T(osm, lon, lat, name=None, **k): return (osm, (lon, lat), {'name': name or osm, 'size': 2, 'owner': 'pr', **k})
+TOWNS = {
+ 'magdeburg': T('Magdeburg', 11.63, 52.13, size=3, fort=4, vp=30, depot=True, base=True),
+ 'erfurt': T('Erfurt', 11.03, 50.98, size=3, fort=3, vp=25, depot=True, base=True),
+ 'jena': T('Jena', 11.59, 50.93, vp=10), 'weimar': T('Weimar', 11.33, 50.98, vp=12, depot=True),
+ 'naumburg': T('Naumburg (Saale)', 11.81, 51.15, 'Naumburg', vp=15, depot=True), 'halle': T('Halle (Saale)', 11.97, 51.48, 'Halle', size=3, vp=20, depot=True),
+ 'leipzig': T('Leipzig', 12.37, 51.34, size=3, vp=20, depot=True, base=True), 'kosen': T('Bad Kösen', 11.72, 51.13, 'Kösen', size=1, vp=4),
+ 'auerstedt': T('Auerstedt', 11.59, 51.10, size=1, vp=2), 'apolda': T('Apolda', 11.51, 51.02, vp=4), 'dornburg': T('Dornburg', 11.67, 51.01, size=1, vp=2),
+ 'merseburg': T('Merseburg', 11.99, 51.36, vp=6), 'weissenfels': T('Weißenfels', 11.97, 51.20, vp=6),
+ 'freyburg': T('Freyburg (Unstrut)', 11.77, 51.21, 'Freyburg', size=1, vp=2), 'gotha': T('Gotha', 10.70, 50.95, vp=5), 'eisenach': T('Eisenach', 10.32, 50.97, vp=3),
+ 'saalfeld': T('Saalfeld/Saale', 11.36, 50.65, 'Saalfeld', vp=6), 'rudolstadt': T('Rudolstadt', 11.33, 50.72, vp=3), 'kahla': T('Kahla', 11.58, 50.80, size=1, vp=2),
+ 'roda': T('Stadtroda', 11.73, 50.86, 'Roda', size=1, vp=1), 'gera': T('Gera', 12.08, 50.88, vp=8, depot=True), 'zeitz': T('Zeitz', 12.14, 51.05, vp=5),
+ 'schleiz': T('Schleiz', 11.81, 50.58, vp=4), 'saalburg': T('Saalburg', 11.73, 50.50, size=1, vp=2), 'lobenstein': T('Bad Lobenstein', 11.64, 50.45, 'Lobenstein', size=1, vp=2),
+ 'hof': T('Hof', 11.92, 50.32, vp=4), 'plauen': T('Plauen', 12.13, 50.49, vp=4), 'auma': T('Auma', 11.90, 50.70, size=1, vp=2), 'neustadt': T('Neustadt an der Orla', 11.75, 50.73, 'Neustadt', size=1, vp=2),
+ 'poessneck': T('Pößneck', 11.59, 50.69, size=1, vp=2), 'weida': T('Weida', 12.06, 50.77, size=1, vp=1), 'greiz': T('Greiz', 12.20, 50.65, size=1, vp=1),
+ 'zwickau': T('Zwickau', 12.49, 50.71, vp=4), 'altenburg': T('Altenburg', 12.43, 50.99, vp=4), 'chemnitz': T('Chemnitz', 12.87, 50.83, vp=5, depot=True, base=True),
+ 'coburg': T('Coburg', 10.96, 50.26, owner='fr', vp=4, depot=True, base=True), 'graefenthal': T('Gräfenthal', 11.31, 50.53, size=1, vp=1),
+ 'kronach': T('Kronach', 11.32, 50.24, owner='fr', fort=2, vp=6, depot=True, base=True), 'kulmbach': T('Kulmbach', 11.45, 50.11, fort=2, vp=6),
+ 'bayreuth': T('Bayreuth', 11.58, 49.95, owner='fr', vp=5, depot=True, base=True), 'bamberg': T('Bamberg', 10.89, 49.90, owner='fr', size=3, vp=8, depot=True, base=True),
+ 'lichtenfels': T('Lichtenfels', 11.06, 50.14, owner='fr', size=1, vp=1), 'schweinfurt': T('Schweinfurt', 10.23, 50.05, owner='fr', vp=4, depot=True, base=True),
+ 'koenigshofen': T('Bad Königshofen im Grabfeld', 10.47, 50.30, 'Königshofen', owner='fr', size=1, fort=1, vp=2),
+ 'muenchberg': T('Münchberg', 11.79, 50.19, size=1, vp=1), 'gefell': T('Gefell', 11.86, 50.44, size=1, vp=0),
+ 'meiningen': T('Meiningen', 10.42, 50.57, vp=3), 'hildburghausen': T('Hildburghausen', 10.73, 50.42, vp=2), 'suhl': T('Suhl', 10.69, 50.61, vp=2), 'schmalkalden': T('Schmalkalden', 10.45, 50.72, size=1, vp=1),
+ 'ilmenau': T('Ilmenau', 10.91, 50.68, size=1, vp=1), 'arnstadt': T('Arnstadt', 10.95, 50.83, vp=2), 'stadtilm': T('Stadtilm', 11.08, 50.77, size=1, vp=1), 'blankenhain': T('Blankenhain', 11.34, 50.86, size=1, vp=1),
+ 'buttstaedt': T('Buttstädt', 11.42, 51.12, size=1, vp=1), 'soemmerda': T('Sömmerda', 11.11, 51.16, size=1, vp=1), 'langensalza': T('Bad Langensalza', 10.65, 51.11, 'Langensalza', vp=2), 'muehlhausen': T('Mühlhausen/Thüringen', 10.46, 51.21, 'Mühlhausen', vp=2),
+ 'sondershausen': T('Sondershausen', 10.87, 51.37, size=1, vp=1), 'nordhausen': T('Nordhausen', 10.79, 51.50, vp=3), 'sangerhausen': T('Sangerhausen', 11.30, 51.47, size=1, vp=1), 'eisleben': T('Lutherstadt Eisleben', 11.55, 51.53, 'Eisleben', vp=2),
+ 'querfurt': T('Querfurt', 11.60, 51.38, size=1, vp=1), 'artern': T('Artern', 11.29, 51.36, size=1, vp=1), 'halberstadt': T('Halberstadt', 11.05, 51.90, vp=4), 'quedlinburg': T('Quedlinburg', 11.15, 51.79, vp=2), 'aschersleben': T('Aschersleben', 11.46, 51.76, vp=2),
+ 'bernburg': T('Bernburg (Saale)', 11.74, 51.80, 'Bernburg', vp=4), 'koethen': T('Köthen (Anhalt)', 11.97, 51.75, 'Köthen', vp=2), 'dessau': T('Dessau', 12.24, 51.83, vp=8), 'wittenberg': T('Lutherstadt Wittenberg', 12.65, 51.87, 'Wittenberg', fort=2, vp=10, depot=True, base=True),
+ 'zerbst': T('Zerbst/Anhalt', 12.08, 51.97, 'Zerbst', size=1, vp=1), 'bitterfeld': T('Bitterfeld-Wolfen', 12.30, 51.62, 'Bitterfeld', size=1, vp=1), 'dueben': T('Bad Düben', 12.58, 51.59, 'Düben', size=1, vp=1), 'eilenburg': T('Eilenburg', 12.63, 51.46, size=1, vp=2),
+ 'delitzsch': T('Delitzsch', 12.33, 51.53, size=1, vp=1), 'grimma': T('Grimma', 12.72, 51.24, size=1, vp=1), 'borna': T('Borna', 12.50, 51.12, size=1, vp=1), 'pegau': T('Pegau', 12.25, 51.17, size=1, vp=1), 'luetzen': T('Lützen', 12.14, 51.26, size=1, vp=1),
+}
+ROADS = [
+ ('bamberg','lichtenfels'),('lichtenfels','coburg'),('lichtenfels','kronach'),('lichtenfels','kulmbach'),('kulmbach','bayreuth'),('bayreuth','muenchberg'),('muenchberg','hof'),('hof','gefell'),('gefell','schleiz'),('hof','plauen'),
+ ('kulmbach','muenchberg'),('kulmbach','kronach'),('kronach','lobenstein'),('lobenstein','saalburg'),('saalburg','schleiz'),('coburg','graefenthal'),('graefenthal','saalfeld'),('kronach','graefenthal'),('coburg','hildburghausen'),('hildburghausen','meiningen'),
+ ('schweinfurt','bamberg'),('schweinfurt','koenigshofen'),('koenigshofen','meiningen'),('koenigshofen','hildburghausen'),('coburg','koenigshofen'),('meiningen','schmalkalden'),('schmalkalden','gotha'),('schmalkalden','eisenach'),('meiningen','suhl'),('hildburghausen','suhl'),('suhl','ilmenau'),('ilmenau','arnstadt'),('ilmenau','stadtilm'),
+ ('arnstadt','erfurt'),('arnstadt','gotha'),('stadtilm','rudolstadt'),('stadtilm','arnstadt'),('saalfeld','rudolstadt'),('rudolstadt','blankenhain'),('blankenhain','weimar'),('rudolstadt','kahla'),('kahla','jena'),('saalfeld','poessneck'),('poessneck','neustadt'),('neustadt','roda'),('poessneck','kahla'),('neustadt','auma'),('schleiz','auma'),('schleiz','neustadt'),('auma','weida'),('weida','gera'),('roda','jena'),('roda','gera'),
+ ('plauen','greiz'),('greiz','weida'),('plauen','zwickau'),('plauen','schleiz'),('zwickau','altenburg'),('zwickau','chemnitz'),('chemnitz','altenburg'),('gera','zeitz'),('gera','altenburg'),('altenburg','zeitz'),('altenburg','borna'),('borna','leipzig'),('zeitz','naumburg'),('zeitz','pegau'),('pegau','leipzig'),('zeitz','weissenfels'),
+ ('jena','weimar'),('jena','dornburg'),('dornburg','kosen'),('dornburg','apolda'),('jena','apolda'),('apolda','weimar'),('apolda','auerstedt'),('auerstedt','kosen'),('kosen','naumburg'),('naumburg','weissenfels'),('naumburg','gera'),('naumburg','freyburg'),('freyburg','merseburg'),('freyburg','querfurt'),('auerstedt','buttstaedt'),('weimar','erfurt'),('weimar','buttstaedt'),('buttstaedt','soemmerda'),('buttstaedt','freyburg'),('erfurt','gotha'),('gotha','eisenach'),('gotha','langensalza'),('langensalza','muehlhausen'),('eisenach','muehlhausen'),('erfurt','soemmerda'),('erfurt','langensalza'),('soemmerda','artern'),('soemmerda','sondershausen'),('langensalza','sondershausen'),('sondershausen','nordhausen'),('muehlhausen','nordhausen'),('nordhausen','sangerhausen'),('nordhausen','halberstadt'),('artern','sangerhausen'),('artern','querfurt'),('sangerhausen','eisleben'),('eisleben','halle'),('querfurt','merseburg'),('querfurt','halle'),
+ ('weissenfels','merseburg'),('weissenfels','luetzen'),('luetzen','leipzig'),('merseburg','halle'),('merseburg','leipzig'),('halle','leipzig'),('halle','bernburg'),('halle','koethen'),('halle','bitterfeld'),('halle','delitzsch'),('leipzig','delitzsch'),('delitzsch','bitterfeld'),('bitterfeld','dessau'),('delitzsch','dueben'),('leipzig','eilenburg'),('eilenburg','dueben'),('dueben','wittenberg'),('leipzig','grimma'),('grimma','chemnitz'),('grimma','eilenburg'),
+ ('koethen','dessau'),('koethen','bernburg'),('dessau','zerbst'),('dessau','wittenberg'),('zerbst','magdeburg'),('zerbst','wittenberg'),('bernburg','magdeburg'),('bernburg','aschersleben'),('aschersleben','quedlinburg'),('aschersleben','eisleben'),('quedlinburg','halberstadt'),('halberstadt','magdeburg'),('aschersleben','magdeburg'),('koethen','magdeburg'),
+]
