@@ -1,0 +1,308 @@
+{
+ "articles": [
+  {
+   "title": "Why war went on in August 1813",
+   "text": "Napoleon lost his army in Russia in 1812 and raised a new one in a few months, mostly of young conscripts. In May 1813 he beat the Russians and Prussians at Lützen and Bautzen, but had too few horsemen to pursue. An armistice followed. During it both sides brought up reinforcements, and on 12 August Austria joined the coalition. When the armistice ran out, three allied armies stood around Saxony, and a fourth was forming in Poland.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Battle_of_Leipzig",
+    "https://www.waratlas.app/campaign/leipzig-1813/"
+   ]
+  },
+  {
+   "title": "The Trachenberg plan",
+   "text": "From 9 to 12 July the allied sovereigns met at Trachenberg in Silesia. The plan drew on ideas of Bernadotte, once a French marshal and now Crown Prince of Sweden, and of the Austrian chief of staff Radetzky. No army was to accept battle against Napoleon in person. Whichever he marched against would fall back, while the others attacked his marshals. As the Allies in this campaign you can follow it: give way before the Guard, strike where it is not.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Trachenberg_Plan"
+   ]
+  },
+  {
+   "title": "The inner lines",
+   "text": "Napoleon stood in the middle with his base at Dresden, where he had an entrenched camp built during the armistice. From there he could reach each enemy army sooner than they could reach one another. The price was marching: from Silesia back to Dresden the Guard covered about 140 km in three days, and in September it went to and fro without catching anyone.",
+   "src": [
+    "https://www.waratlas.app/campaign/leipzig-1813/",
+    "https://en.wikipedia.org/wiki/Battle_of_the_Katzbach"
+   ]
+  },
+  {
+   "title": "Four armies against one",
+   "text": "The Army of Bohemia under Schwarzenberg had some 254,000 men and included the Russian and Prussian Guards. Blücher’s Army of Silesia had about 105,000. Bernadotte’s Army of the North covered Berlin with Prussians, Russians and Swedes. Bennigsen brought up a further 59,000 from Poland. The French field army is given at around 440,000 with its more distant corps. The order of battle of this module follows the lists of George Nafziger and the strength tables cited in the notes.",
+   "src": [
+    "https://www.napoleon-series.org/nafzigger/813HHE.pdf",
+    "https://www.napoleon-series.org/nafzigger/813HHM.pdf",
+    "https://www.napoleon-series.org/nafzigger/813HGB.pdf",
+    "http://www.planete-napoleon.com/docs/1813_Napol%E9on_d%E9but_septembre.pdf",
+    "https://www.waratlas.app/campaign/leipzig-1813/"
+   ]
+  },
+  {
+   "title": "Marshals on their own",
+   "text": "Within a fortnight of his victory at Dresden Napoleon’s lieutenants lost four battles: Oudinot at Großbeeren, Macdonald on the Katzbach, Vandamme at Kulm and Ney at Dennewitz. Each time a separate army met an enemy who had been told to attack exactly such a detachment. Macdonald alone lost about 30,000 men and 103 guns in the campaign on the Katzbach.",
+   "src": [
+    "https://www.waratlas.app/campaign/leipzig-1813/",
+    "https://en.wikipedia.org/wiki/Battle_of_the_Katzbach",
+    "https://en.wikipedia.org/wiki/Battle_of_Kulm"
+   ]
+  },
+  {
+   "title": "Rain, hunger and empty regiments",
+   "text": "Heavy rain in the last week of August turned streams into barriers. Muskets would not fire, and at Großbeeren men fought with butts and bayonets. Yorck’s corps lost about 5,000 men by desertion in the first retreat; whole Landwehr battalions went home. By October Napoleon had lost some 150,000 men and had 50,000 sick, and the country around Dresden was eaten bare. Watch bread and fatigue more closely than the casualty lists.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Battle_of_Grossbeeren",
+    "https://en.wikipedia.org/wiki/Battle_of_the_Katzbach",
+    "https://en.wikipedia.org/wiki/Battle_of_Leipzig",
+    "https://www.waratlas.app/campaign/leipzig-1813/"
+   ]
+  },
+  {
+   "title": "How the ring closed",
+   "text": "At the end of September Blücher slipped away from Bautzen and marched down the Elbe. On 3 October Yorck forced the crossing at Wartenburg, and on the 4th Bernadotte crossed at Roßlau. Napoleon left Saint-Cyr in Dresden and struck north at Düben, but Blücher went west to Halle instead of back across the Elbe. Meanwhile Schwarzenberg came on from the south. On 14 October Napoleon drew his army together at Leipzig.",
+   "src": [
+    "https://www.waratlas.app/campaign/leipzig-1813/",
+    "https://en.wikipedia.org/wiki/Battle_of_Wartenburg"
+   ]
+  },
+  {
+   "title": "The Battle of the Nations",
+   "text": "From 16 to 19 October about 560,000 soldiers fought around Leipzig, more than in any other battle of the Napoleonic Wars. On the first day Napoleon attacked in the south and gained ground, but lost Möckern in the north. On the 18th the Allies attacked from every side and the Saxons went over to them. During the retreat on the 19th the Elster bridge was blown up too early, and about 30,000 men were taken.",
+   "src": [
+    "https://en.wikipedia.org/wiki/Battle_of_Leipzig",
+    "https://www.waratlas.app/campaign/leipzig-1813/"
+   ]
+  },
+  {
+   "title": "What this module simplifies",
+   "text": "The day count runs from 16 August to 19 October. Bavaria’s change of side and the defection of the Saxons cannot happen in the game; their troops are only less steady. Augereau’s corps, which came from Würzburg in October, and the forces under Davout and Wallmoden on the lower Elbe are left out because they stood off the map. Bennigsen starts in Poland and must march the whole way. The great rivers are crossed at bridges only; some of these stand for places where pontoons were laid.",
+   "src": [
+    "https://www.waratlas.app/campaign/leipzig-1813/",
+    "https://archive.org/stream/napoleonslastcam00petr/napoleonslastcam00petr_djvu.txt"
+   ]
+  }
+ ],
+ "days": [
+  [
+   "1813-08-16",
+   "Blücher is already moving through the neutral zone in Silesia. Napoleon reaches Bautzen from Dresden.",
+   "https://archive.org/stream/napoleonslastcam00petr/napoleonslastcam00petr_djvu.txt"
+  ],
+  [
+   "1813-08-19",
+   "Oudinot begins his march on Berlin in heavy rain with some 70,000 men on three roads.",
+   "https://en.wikipedia.org/wiki/Battle_of_Grossbeeren"
+  ],
+  [
+   "1813-08-21",
+   "Napoleon attacks on the Bober at Löwenberg. Blücher gives way, as agreed at Trachenberg.",
+   "https://www.waratlas.app/campaign/leipzig-1813/"
+  ],
+  [
+   "1813-08-23",
+   "Großbeeren: Bülow throws Reynier back in the rain; Berlin is safe. Napoleon turns back from Silesia towards Dresden and leaves Macdonald behind.",
+   "https://en.wikipedia.org/wiki/Battle_of_Grossbeeren"
+  ],
+  [
+   "1813-08-26",
+   "Dresden, first day: the Allies storm the suburbs until Napoleon arrives with the Guard. On the same day Blücher drives Macdonald into the flooded Katzbach.",
+   "https://www.waratlas.app/campaign/leipzig-1813/"
+  ],
+  [
+   "1813-08-27",
+   "Dresden, second day: Murat breaks the Austrian left wing in pouring rain. At Hagelberg Prussian Landwehr and Cossacks destroy Girard’s division.",
+   "https://en.wikipedia.org/wiki/Battle_of_Hagelberg"
+  ],
+  [
+   "1813-08-29",
+   "Vandamme comes down the mountains towards Teplitz and is held near Kulm by the Russian Guard.",
+   "https://www.waratlas.app/campaign/leipzig-1813/"
+  ],
+  [
+   "1813-08-30",
+   "Kulm: Kleist appears from Nollendorf in the rear of Vandamme, who is captured with most of his guns.",
+   "https://en.wikipedia.org/wiki/Battle_of_Kulm"
+  ],
+  [
+   "1813-09-03",
+   "Napoleon marches against Blücher once more, by way of Bautzen. Blücher retires again.",
+   "https://archive.org/stream/napoleonslastcam00petr/napoleonslastcam00petr_djvu.txt"
+  ],
+  [
+   "1813-09-06",
+   "Dennewitz: Ney’s advance on Berlin ends in a rout before Bülow and Tauentzien.",
+   "https://en.wikipedia.org/wiki/Battle_of_Dennewitz"
+  ],
+  [
+   "1813-09-10",
+   "Napoleon looks down from the mountains on the Army of Bohemia at Teplitz and does not descend.",
+   "https://archive.org/stream/napoleonslastcam00petr/napoleonslastcam00petr_djvu.txt"
+  ],
+  [
+   "1813-09-17",
+   "A second advance towards Kulm brings no decision.",
+   "https://archive.org/stream/napoleonslastcam00petr/napoleonslastcam00petr_djvu.txt"
+  ],
+  [
+   "1813-09-22",
+   "Napoleon pushes Blücher back beyond Bischofswerda, his last blow east of the Elbe.",
+   "https://archive.org/stream/napoleonslastcam00petr/napoleonslastcam00petr_djvu.txt"
+  ],
+  [
+   "1813-09-26",
+   "Blücher starts his march north to the Elbe. Bennigsen’s army reaches northern Bohemia.",
+   "https://archive.org/stream/napoleonslastcam00petr/napoleonslastcam00petr_djvu.txt"
+  ],
+  [
+   "1813-10-03",
+   "Wartenburg: Yorck’s Prussians storm the dikes against Bertrand and open the Elbe.",
+   "https://en.wikipedia.org/wiki/Battle_of_Wartenburg"
+  ],
+  [
+   "1813-10-04",
+   "Bernadotte’s army crosses the Elbe at Roßlau.",
+   "https://www.waratlas.app/campaign/leipzig-1813/"
+  ],
+  [
+   "1813-10-08",
+   "Bavaria leaves Napoleon by the Treaty of Ried.",
+   "https://en.wikipedia.org/wiki/Treaty_of_Ried"
+  ],
+  [
+   "1813-10-10",
+   "Napoleon is at Düben, looking for Blücher, who escapes to the west. Bennigsen leaves the Dresden area for Leipzig.",
+   "https://archive.org/stream/napoleonslastcam00petr/napoleonslastcam00petr_djvu.txt"
+  ],
+  [
+   "1813-10-14",
+   "Liebertwolkwitz: one of the largest cavalry actions in history, south of Leipzig. Napoleon arrives in the city.",
+   "https://en.wikipedia.org/wiki/Battle_of_Liebertwolkwitz"
+  ],
+  [
+   "1813-10-16",
+   "Leipzig, first day: Napoleon attacks at Wachau; Blücher takes Möckern.",
+   "https://en.wikipedia.org/wiki/Battle_of_Leipzig"
+  ],
+  [
+   "1813-10-17",
+   "Little fighting. Bennigsen and Bernadotte come up; Napoleon receives only Reynier’s 14,000 men.",
+   "https://en.wikipedia.org/wiki/Battle_of_Leipzig"
+  ],
+  [
+   "1813-10-18",
+   "The Allies attack on all sides. The Saxons go over to them near Paunsdorf.",
+   "https://www.waratlas.app/campaign/leipzig-1813/"
+  ],
+  [
+   "1813-10-19",
+   "Retreat over the single bridge across the Elster, blown up while the rearguard is still in the city. Poniatowski drowns.",
+   "https://www.waratlas.app/campaign/leipzig-1813/"
+  ]
+ ],
+ "leaders": [
+  [
+   "Napoleon",
+   "fr",
+   "Emperor of the French. He won where he was present, at Dresden, and lost the campaign where he was not.",
+   "https://www.waratlas.app/campaign/leipzig-1813/"
+  ],
+  [
+   "Murat",
+   "fr",
+   "King of Naples. Led the cavalry at Dresden and at Leipzig and covered the approach from the south in October with about 50,000 men.",
+   "https://www.waratlas.app/campaign/leipzig-1813/"
+  ],
+  [
+   "Ney",
+   "fr",
+   "Commanded III Corps, then took over Oudinot’s army and was beaten at Dennewitz.",
+   "https://en.wikipedia.org/wiki/Battle_of_Dennewitz"
+  ],
+  [
+   "Oudinot",
+   "fr",
+   "XII Corps. Unwell and unwilling, he led the first advance on Berlin and failed at Großbeeren.",
+   "https://en.wikipedia.org/wiki/Battle_of_Grossbeeren"
+  ],
+  [
+   "Macdonald",
+   "fr",
+   "XI Corps and the Army of the Bober. He crossed the Katzbach in a thunderstorm and lost his army’s cohesion there.",
+   "https://en.wikipedia.org/wiki/Battle_of_the_Katzbach"
+  ],
+  [
+   "Vandamme",
+   "fr",
+   "I Corps. Sent to cut off the retreat from Dresden, he was surrounded himself at Kulm.",
+   "https://en.wikipedia.org/wiki/Battle_of_Kulm"
+  ],
+  [
+   "Marmont",
+   "fr",
+   "VI Corps, with four regiments of marines. Defended Möckern on 16 October.",
+   "https://www.waratlas.app/campaign/leipzig-1813/"
+  ],
+  [
+   "Saint-Cyr",
+   "fr",
+   "XIV Corps. Held Dresden until Napoleon arrived, and stayed there when the army marched to Leipzig.",
+   "https://www.waratlas.app/campaign/leipzig-1813/"
+  ],
+  [
+   "Poniatowski",
+   "fr",
+   "VIII Corps, the Poles of the Duchy of Warsaw. Killed in the retreat from Leipzig.",
+   "https://www.waratlas.app/campaign/leipzig-1813/"
+  ],
+  [
+   "Bertrand",
+   "fr",
+   "IV Corps. Lost the crossing at Wartenburg and held the road to the west open at Leipzig.",
+   "https://www.waratlas.app/campaign/leipzig-1813/"
+  ],
+  [
+   "Schwarzenberg",
+   "pr",
+   "Austrian commander-in-chief of the Allies and of the Army of Bohemia, with three monarchs at his headquarters.",
+   "https://en.wikipedia.org/wiki/Battle_of_Dresden"
+  ],
+  [
+   "Blücher",
+   "pr",
+   "Army of Silesia. Evaded Napoleon three times, beat Macdonald and crossed the Elbe first.",
+   "https://www.waratlas.app/campaign/leipzig-1813/"
+  ],
+  [
+   "Bernadotte",
+   "pr",
+   "Crown Prince of Sweden and former Marshal of France, commander of the Army of the North and co-author of the Trachenberg plan.",
+   "https://en.wikipedia.org/wiki/Trachenberg_Plan"
+  ],
+  [
+   "Bülow",
+   "pr",
+   "III Prussian Corps. Saved Berlin at Großbeeren and again at Dennewitz.",
+   "https://en.wikipedia.org/wiki/Battle_of_Dennewitz"
+  ],
+  [
+   "Yorck",
+   "pr",
+   "I Prussian Corps. Fought on the Katzbach, stormed Wartenburg and Möckern.",
+   "https://en.wikipedia.org/wiki/Battle_of_Wartenburg"
+  ],
+  [
+   "Kleist",
+   "pr",
+   "II Prussian Corps. His march over Nollendorf decided Kulm.",
+   "https://www.waratlas.app/campaign/leipzig-1813/"
+  ],
+  [
+   "Wittgenstein",
+   "pr",
+   "Russian corps of the Army of Bohemia. Directed the reconnaissance in force at Liebertwolkwitz.",
+   "https://en.wikipedia.org/wiki/Battle_of_Liebertwolkwitz"
+  ],
+  [
+   "Bennigsen",
+   "pr",
+   "Army of Poland, 59,000 men. Reached Bohemia in late September and Leipzig on 17 October.",
+   "http://www.planete-napoleon.com/docs/1813_Napol%E9on_d%E9but_septembre.pdf"
+  ]
+ ]
+}

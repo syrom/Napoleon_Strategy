@@ -1,6 +1,9 @@
 # Town table for tools/build_map.py: id -> (OSM name, approximate lon/lat, game attributes)
 # size 1 village / 2 town / 3 city; vp = victory points; fort = fortress level; depot = owner's supply depot; mag = days of stores
 def T(osm, lon, lat, name=None, **k): return (osm, (lon, lat), {'name': name or osm, 'size': 2, 'owner': 'pr', **k})
+THEATRE = {'corner': (10.05, 52.20), 'parallel': 51, 'size': (31, 48), 'px': 10, 'seed': 1806,
+ 'major': ['Saale', 'Elbe', 'Unstrut', 'Weiße Elster', 'Mulde', 'Zwickauer Mulde', 'Main', 'Werra'],
+ 'minor': ['Ilm', 'Gera', 'Itz', 'Rodach', 'Pleiße', 'Schwarza', 'Bode', 'Wipper', 'Helme', 'Orla', 'Roter Main', 'Weißer Main', 'Regnitz', 'Wisenta', 'Selbitz']}
 TOWNS = {
  'magdeburg': T('Magdeburg', 11.63, 52.13, size=3, fort=4, vp=30, depot=True, base=True),
  'erfurt': T('Erfurt', 11.03, 50.98, size=3, fort=3, vp=25, depot=True, base=True),

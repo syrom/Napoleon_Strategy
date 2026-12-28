@@ -155,3 +155,136 @@ History alone is no useful target. No computer-played campaign with the Prussian
 They were set on 60 campaigns (seeds from 5000) and then checked on 120 others (seeds from 7000), which are the ones in the table. Prussia won 32 of 40 on easy, 20 of 40 on normal and 8 of 40 on difficult. Repeat a row with `node tools/balance.mjs pr easy 40 7000`.
 
 A person will play differently from the computer, and no series with human players has been made yet.
+
+## 9. The campaign of 1813
+
+The second module, `campaigns/leipzig-1813`, covers the autumn campaign from the end of the armistice (16 August) to the last day of Leipzig (19 October). It uses the rules of 1806. The core gained one general option, `difficulty`, by which a module can tune a level for one side.
+
+### How other games treat it
+
+| Game | Approach | Consequence here |
+|---|---|---|
+| [Struggle of Nations](http://www.wargameacademy.org/SON/) | The whole autumn campaign with administration and centres of operations | Same span; supply by range instead of bookkeeping |
+| [Napoleon at the Crossroads](https://napoleongames.com/pages/napoleon-at-the-crossroads) | 6 km hexes, 24 turns | Almost the same scale (6.5 km), but daily turns, for the campaign was decided by marches of a day or two |
+| [Leipzig: The Battle of Nations](https://en.wikipedia.org/wiki/Leipzig:_The_Battle_of_Nations) | The campaign on one map with few units | Confirms the theatre between Berlin, Breslau, Prague and the Saale |
+| [1813: Napoleon's Nemesis](https://www.philibertnet.com/en/product/attachment/1435) | Campaign and shorter scenarios | Only the full campaign so far; a shorter one is an open question |
+
+### Strength
+
+| Army | Source | In the game |
+|---|---|---|
+| Napoleon | About [440,000 men](https://www.waratlas.app/campaign/leipzig-1813/) with all garrisons. Corps totals from the [state of 15 August](http://www.planete-napoleon.com/docs/1813_Napol%E9on_d%E9but_septembre.pdf), regiments from the [Nafziger order of battle](https://www.napoleon-series.org/nafzigger/813HFC.pdf) | 403,080 men, 1,374 guns, including 23,380 men in garrisons |
+| Army of Bohemia | [254,314 men, 692 guns](https://www.napoleon-series.org/nafzigger/813HHE.pdf) | 239,230 men, 700 guns |
+| Army of Silesia | [105,174 men, 339 guns](https://www.napoleon-series.org/nafzigger/813HHM.pdf) | 103,710 men, 339 guns |
+| Army of the North | [Bülow 41,135, Tauentzien 33,170, Swedes 23,263, Winzingerode 29,357](https://www.napoleon-series.org/nafzigger/813HGB.pdf) | 123,229 men, 276 guns |
+| Army of Poland, Bennigsen | [59,052 men, 198 guns](https://www.napoleon-series.org/nafzigger/813HIB.pdf) | 54,503 men, 184 guns, on the march from Posen |
+| Allied blockades and garrisons | Estimate | 27,980 men, 126 guns |
+| **Allies** | About [510,000 men](https://www.waratlas.app/campaign/leipzig-1813/) in the field | 548,652 men, 1,625 guns |
+
+The Imperial Guard has 51,530 men against 58,200 in the source, and Klenau 28,020 against 37,800; part of their men could not be assigned to regiments or serve in other formations of the game.
+
+### Start on 16 August
+
+Positions follow the opening chapters of [Petre, Napoleon's Last Campaign in Germany](https://archive.org/stream/napoleonslastcam00petr/napoleonslastcam00petr_djvu.txt) and [War Atlas](https://www.waratlas.app/campaign/leipzig-1813/), placed to the nearest hex or town. The Guard stands at Bautzen, Ney and Macdonald in Silesia, Oudinot between Luckau and the road to Berlin, Saint-Cyr at Pirna. Bennigsen starts at Posen, because the core has no dated reinforcements; he needs about five weeks to reach the Elbe.
+
+### What happened
+
+| Date | Event | Source |
+|---|---|---|
+| 12 July | Trachenberg plan: avoid Napoleon, strike his marshals | [Trachenberg Plan](https://en.wikipedia.org/wiki/Trachenberg_Plan) |
+| 23 Aug | Großbeeren: Bülow stops Oudinot before Berlin | [Battle of Großbeeren](https://en.wikipedia.org/wiki/Battle_of_Grossbeeren) |
+| 26 Aug | Katzbach: Blücher beats Macdonald, who lost some 30,000 men and 103 guns in these days | [Battle of the Katzbach](https://en.wikipedia.org/wiki/Battle_of_the_Katzbach) |
+| 26 and 27 Aug | Dresden: Napoleon's last great victory in Germany, about 38,000 against 10,000 | [Battle of Dresden](https://en.wikipedia.org/wiki/Battle_of_Dresden) |
+| 27 Aug | Hagelberg: Prussian Landwehr destroys Girard's division | [Battle of Hagelberg](https://en.wikipedia.org/wiki/Battle_of_Hagelberg) |
+| 29 and 30 Aug | Kulm: Vandamme surrounded and taken | [Battle of Kulm](https://en.wikipedia.org/wiki/Battle_of_Kulm) |
+| 6 Sept | Dennewitz: Ney loses about 22,000 men | [Battle of Dennewitz](https://en.wikipedia.org/wiki/Battle_of_Dennewitz) |
+| 3 Oct | Wartenburg: Yorck forces the Elbe | [Battle of Wartenburg](https://en.wikipedia.org/wiki/Battle_of_Wartenburg) |
+| 8 Oct | Treaty of Ried: Bavaria changes sides | [Treaty of Ried](https://en.wikipedia.org/wiki/Treaty_of_Ried) |
+| 14 Oct | Liebertwolkwitz: great cavalry battle | [Battle of Liebertwolkwitz](https://en.wikipedia.org/wiki/Battle_of_Liebertwolkwitz) |
+| 16 to 19 Oct | Leipzig: about 560,000 soldiers | [Battle of Leipzig](https://en.wikipedia.org/wiki/Battle_of_Leipzig) |
+
+### Army character
+
+| Observation | Source | In the game |
+|---|---|---|
+| Napoleon commanded alone on inner lines; the Allies had three monarchs and four army commanders | [Petre](https://archive.org/stream/napoleonslastcam00petr/napoleonslastcam00petr_djvu.txt) | 16 orders against 13, for fewer corps |
+| The French army was full of young conscripts and short of cavalry | [Petre](https://archive.org/stream/napoleonslastcam00petr/napoleonslastcam00petr_djvu.txt) | Line infantry quality 5 instead of 6 |
+| Prussia's infantry had learned to fight in column and skirmish line | [Order of battle](https://www.napoleon-series.org/nafzigger/813HHM.pdf), [Prussian army](https://en.wikipedia.org/wiki/Prussian_Army_of_the_Napoleonic_Wars) | "Attack column" and "Skirmishers" instead of "Linear drill" |
+| The Landwehr was numerous, badly equipped and brave | [Landwehr](https://de.wikipedia.org/wiki/Ostpreu%C3%9Fische_Landwehr_1813), [Hagelberg](https://en.wikipedia.org/wiki/Battle_of_Hagelberg) | Quality 4, "Attack column" |
+
+### Famous units of 1813
+
+| Unit | Quality | Special abilities | Source |
+|---|---|---|---|
+| French line infantry | 5 | Attack column | [archive.org](https://archive.org/stream/napoleonslastcam00petr/napoleonslastcam00petr_djvu.txt), [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HFC.pdf) |
+| Marine regiments | 6 | Attack column | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HFC.pdf), [waratlas.app](https://www.waratlas.app/campaign/leipzig-1813/) |
+| Old Guard infantry | 9 | Attack column, Guard | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HFC.pdf) |
+| Young Guard infantry | 7 | Attack column, Skirmishers | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HFC.pdf), [en.wikipedia.org](https://en.wikipedia.org/wiki/Battle_of_Dresden) |
+| French cuirassiers | 6 | Heavy cavalry, Cuirass | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HFC.pdf), [en.wikipedia.org](https://en.wikipedia.org/wiki/Battle_of_Leipzig) |
+| French 12-pounders | 6 | 12-pounders | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HFC.pdf), [en.wikipedia.org](https://en.wikipedia.org/wiki/Battle_of_Leipzig) |
+| Polish infantry | 6 | Attack column | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HFC.pdf), [en.wikipedia.org](https://en.wikipedia.org/wiki/Battle_of_Leipzig) |
+| Polish lancers | 7 | Light cavalry, Impetuous | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HFC.pdf) |
+| Saxon infantry | 5 | Reluctant ally | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HFC.pdf), [en.wikipedia.org](https://en.wikipedia.org/wiki/Battle_of_Grossbeeren), [en.wikipedia.org](https://en.wikipedia.org/wiki/Battle_of_Leipzig) |
+| Bavarian infantry | 4 | Reluctant ally | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HFC.pdf), [en.wikipedia.org](https://en.wikipedia.org/wiki/Treaty_of_Ried) |
+| Austrian line infantry | 5 | Linear drill | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HHE.pdf), [en.wikipedia.org](https://en.wikipedia.org/wiki/Battle_of_Dresden) |
+| Austrian grenadiers | 7 | Grenadiers, Linear drill | [en.wikipedia.org](https://en.wikipedia.org/wiki/Austrian_Army_during_the_French_Revolutionary_and_Napoleonic_Wars), [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HHE.pdf) |
+| Grenz infantry | 5 | Skirmishers | [rafaelpardoalmudi.com](https://www.rafaelpardoalmudi.com/austrian_light_infantry.html) |
+| Austrian cuirassiers | 7 | Heavy cavalry, Cuirass | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HHE.pdf), [en.wikipedia.org](https://en.wikipedia.org/wiki/Battle_of_Leipzig) |
+| Russian line infantry | 6 | Linear drill | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HHM.pdf), [archive.org](https://archive.org/stream/napoleonslastcam00petr/napoleonslastcam00petr_djvu.txt) |
+| Russian Guard infantry | 8 | Guard, Linear drill | [en.wikipedia.org](https://en.wikipedia.org/wiki/Battle_of_Kulm), [napolun.com](https://www.napolun.com/mirror/napoleonistyka.atspace.com/Russian_infantry.htm) |
+| Cossacks | 4 | Light cavalry, Impetuous | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HHM.pdf), [en.wikipedia.org](https://en.wikipedia.org/wiki/Battle_of_Hagelberg) |
+| Russian position batteries | 5 | 12-pounders | [en.wikipedia.org](https://en.wikipedia.org/wiki/Arakcheyev_artillery_system) |
+| Prussian line and reserve infantry | 6 | Attack column, Skirmishers | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HHM.pdf), [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HGB.pdf) |
+| Prussian Landwehr | 4 | Attack column | [de.wikipedia.org](https://de.wikipedia.org/wiki/Ostpreu%C3%9Fische_Landwehr_1813), [thenapoleonicwargamer.blogspot.com](https://thenapoleonicwargamer.blogspot.com/2010/09/uniforms-prussian-landwehr-1813-1815.html), [en.wikipedia.org](https://en.wikipedia.org/wiki/Battle_of_Hagelberg) |
+| Landwehr cavalry | 4 | Light cavalry | [de.wikipedia.org](https://de.wikipedia.org/wiki/Ostpreu%C3%9Fische_Landwehr_1813) |
+| Prussian hussars and uhlans | 7 | Light cavalry, Impetuous | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HGB.pdf), [en.wikipedia.org](https://en.wikipedia.org/wiki/Battle_of_Katzbach) |
+| Swedish infantry | 6 | Linear drill, Reluctant ally | [napoleon-series.org](https://www.napoleon-series.org/nafzigger/813HGB.pdf), [en.wikipedia.org](https://en.wikipedia.org/wiki/Battle_of_Grossbeeren) |
+
+### Figures in the dress of 1813
+
+28 figures were painted for this module; 14 come from 1806. By 1813 the bicorne was gone from most armies: the French line had worn the [shako since 1807](https://en.wikipedia.org/wiki/Grande_Arm%C3%A9e), the Saxons [since 1810](https://www.napoleon-series.org/military-info/organization/c_saxon3.html), Prussian [infantry, artillery and dragoons since 1808, and the cuirassiers a leather helmet](https://de.wikipedia.org/wiki/Preu%C3%9Fische_Armee). Württembergers, Hessians, Badeners and Westphalians share the Bavarian figure, Russian and Swedish hussars and dragoons share others.
+
+### The map
+
+64 × 56 hexes of 6.5 km from Magdeburg to Posen and from Hof to Glatz, made from the same open data as the map of 1806 (section 6) with the same limits. Elbe and Oder can be crossed only at bridges (the map has 95 on all rivers); some of them stand for sites where the armies threw pontoon bridges, such as Wartenburg. 186 towns are worth 594 points, of which the Allies hold 236 at the start.
+
+### Estimates and simplifications
+
+- Garrisons of Dresden, Königstein, Glogau, Küstrin and all Allied fortresses; the Allied troops blockading Glogau; the corps of Margaron at Leipzig, whose figure is of a later date.
+- Division of corps and division totals among regiments and Guard elements, where only totals are published.
+- Dresden is not a fortress in the game but an open city with a garrison. As a fortress it fell by siege in a day together with the field army inside.
+- The change of sides of Bavaria, and of the Saxons on 18 October, does not happen. Bavarians, Saxons, Württembergers and other German contingents are "reluctant" instead and break earlier.
+- Davout and Wallmoden on the lower Elbe, Augereau's corps in Franconia and the Bavarian front on the Inn are left out.
+- Orders, foraging, breaking points, combat values and points of the towns are my judgement.
+
+### Balance
+
+Computer against computer, 14 campaigns a row, the named side in the player's place. Repeat a row with `node tools/balance.mjs fr easy 14 7000 campaigns/leipzig-1813/campaign.json`.
+
+| Player | Level | Allied points: median (range) | Decisive Allied | Allied | Indecisive | French | Decisive French |
+|---|---|---|---|---|---|---|---|
+| French | Easy | 369 (327–455) | 1 | 0 | 2 | 2 | 9 |
+| French | Normal | 466 (377–490) | 6 | 3 | 2 | 3 | 0 |
+| French | Difficult | 508 (446–569) | 14 | 0 | 0 | 0 | 0 |
+| Allied | Easy | 489 (419–532) | 13 | 0 | 1 | 0 | 0 |
+| Allied | Normal | 415 (346–463) | 4 | 1 | 2 | 5 | 2 |
+| Allied | Difficult | 379 (306–462) | 0 | 1 | 2 | 8 | 3 |
+
+Most decisive Allied victories come from the end of the French field army, not from the score.
+
+The levels were set on another 84 campaigns (seeds from 5000), whose medians were 397, 441 and 490 for the French and 478, 434 and 401 for the Allies on easy, normal and difficult. In that series, and in 40 more games (seeds from 9000), "difficult" was no harder than "normal" for an Allied player: 11 and 12 Allied victories in 20 games each. The French computer therefore fights at 130% instead of 112% on that level; the last row of the table was played with this value. One table serves both sides. No series with human players has been made yet.
+
+The computer's campaigns are bloodier than history (the French lose some 285,000 men on normal, against about 218,000 in 1813), and many end before 19 October because the French field army falls below 18% of its first strength.
+
+### What 1813 would score
+
+| Item | Low count | High count | Basis |
+|---|---|---|---|
+| Towns | 433 | 485 | High: all 594 points except the places the French still held, Dresden, Königstein, Torgau, Wittenberg, Magdeburg, Glogau and Küstrin (109). Low: also without the places below (52) |
+| French losses | +87 | +97 | Low: 218,000 men. High: with the 50,000 sick, who count half like stragglers |
+| Allied losses | −70 | −55 | Low: 175,000 men, an allowance for the sick and for fights not listed. High: 136,500 men in the battles listed |
+| **Allied points** | **450** | **527** | |
+
+- French losses: [150,000 men before Leipzig, besides 50,000 sick; at Leipzig 38,000 killed and wounded and at least 30,000 captured](https://en.wikipedia.org/wiki/Battle_of_Leipzig).
+- Allied losses: [Dresden, 38,000](https://en.wikipedia.org/wiki/Battle_of_Dresden); [campaign on the Katzbach, 22,000](https://en.wikipedia.org/wiki/Battle_of_the_Katzbach); [Hagelberg, 1,759](https://en.wikipedia.org/wiki/Battle_of_Hagelberg); [Kulm, 11,000](https://en.wikipedia.org/wiki/Battle_of_Kulm); [Dennewitz, 9,700](https://en.wikipedia.org/wiki/Battle_of_Dennewitz); [Leipzig, 54,000](https://en.wikipedia.org/wiki/Battle_of_Leipzig).
+- Not in the low count, because I have no source for their occupation by 19 October or because they lay on the French line of retreat: Lützen, Weißenfels, Freyburg, Naumburg, Kösen, Jena, Merseburg, Querfurt, Eisleben, Gera, Zeitz, Schleiz, Plauen, Hof, Zwickau, Pegau, Barby, Bernburg, Köthen.

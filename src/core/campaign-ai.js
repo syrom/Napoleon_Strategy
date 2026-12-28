@@ -1,7 +1,7 @@
 // Campaign opponent. It reads only its own side's intelligence notebook, never the true position of hidden units.
 import * as C from './campaign.js';
 import { Heap } from './hex.js';
-import { TERRAIN, CAMP, DIFFICULTY } from './rules.js';
+import { TERRAIN, CAMP, DIFFICULTY, skill } from './rules.js';
 import { between } from './rng.js';
 import { supplyMap, forts } from './supply.js';
 
@@ -20,7 +20,7 @@ const around = (G, map, h, d) => { let n = 0; for (const [x, v] of map) { const 
 
 /** Returns the next order for the side to move: {a:'attack'|'march'|'order'|'spy'|'patrol'|'depot'|'blow'|'end', ...}. */
 export function aiStep(camp, s) {
-  const side = s.side, F = camp.factions[side], D = side === s.human ? DIFFICULTY.normal : DIFFICULTY[s.level], G = camp.map.grid, A = camp.ai?.[side] || { stance: 'advance', goals: [] }, M = s.ai && s.ai.t === s.turn && s.ai.side === side ? s.ai : (s.ai = { t: s.turn, side, done: [], fails: [], goal: {}, spied: 0 });
+  const side = s.side, F = camp.factions[side], D = side === s.human ? DIFFICULTY.normal : skill(F, s.level), G = camp.map.grid, A = camp.ai?.[side] || { stance: 'advance', goals: [] }, M = s.ai && s.ai.t === s.turn && s.ai.side === side ? s.ai : (s.ai = { t: s.turn, side, done: [], fails: [], goal: {}, spied: 0 });
   const foe = picture(camp, s, side), own = new Map(), units = s.units.filter(u => u.side === side && C.live(u) && !u.fixed); for (const u of units) own.set(u.hex, (own.get(u.hex) || 0) + C.power(camp, u));
   const adv = A.stance === 'advance', hot = h => s.units.some(u => u.side !== side && u.hex === h && s.intel[side][u.id]?.now);
   // 1. attacks that promise success

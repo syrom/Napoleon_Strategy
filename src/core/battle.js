@@ -74,7 +74,7 @@ export function flankOf(b, d, from) { // 0 front, 1 flank, 2 rear
 }
 const cf = u => .45 + .55 * u.c / 100;
 const qf = (b, u) => .62 + .076 * b.types[u.t].q;
-const diff = (b, side) => side === b.human ? 1 : DIFFICULTY[b.level]?.combat ?? 1;
+const diff = (b, side) => side === b.human ? 1 : b.edge?.[side] ?? DIFFICULTY[b.level]?.combat ?? 1;
 export function range(b, u) { return arm(b, u) === 'art' ? (has(b, u, 'heavygun') ? 4 : 3) : has(b, u, 'rifle') ? 2 : 1; }
 
 export function fireEstimate(b, u, t, from = u.i, form = u.f) {

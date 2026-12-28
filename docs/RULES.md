@@ -1,12 +1,12 @@
 # Rules
 
-All general numbers come from `src/core/rules.js`. Numbers for a side (march hours, orders, foraging) come from the campaign; the values quoted here are those of 1806.
+All general numbers come from `src/core/rules.js`. Numbers for a side (march hours, orders, foraging) come from the campaign; the values quoted here are those of 1806 unless another year is named. Section 6 lists what differs in 1813.
 
 ## 1. The campaign
 
 ### Turn
 
-One turn is one day. The sides move one after the other, in 1806 the French first. Each formation has the hours from 6:00 to 18:00. After both sides have moved, night falls: armies eat, rest and lose stragglers, and new weather is drawn.
+One turn is one day. The sides move one after the other, in 1806 the French first, in 1813 the Allies. Each formation has the hours from 6:00 to 18:00. After both sides have moved, night falls: armies eat, rest and lose stragglers, and new weather is drawn.
 
 ### Orders
 
@@ -35,7 +35,7 @@ Hours for one hex of 6.5 km:
 - Formations of cavalry and horse artillery need 62% of these hours.
 - Rain adds 30%. Battle order needs 1.8 times as long, for mounted formations 1.3 times.
 - From one hex beside a known enemy to another: 1.5 hours more.
-- A stream without a road costs 0.7 hours, a river without a bridge 6 hours (mounted formations 4.2). A great river, the Elbe in 1806, can only be crossed on a bridge.
+- A stream without a road costs 0.7 hours, a river without a bridge 6 hours (mounted formations 4.2). A great river (the Elbe in 1806, Elbe and Oder in 1813) can only be crossed on a bridge.
 - No more than 42,000 men may stand in one hex.
 - Marching into an unseen enemy stops the march.
 
@@ -97,7 +97,7 @@ The field has 24 × 20 hexes of 360 m, cut from the real ground of the campaign 
 
 The defender starts with all objectives. The battle ends when
 
-- one side breaks: its strength has fallen by its breaking share (French 46%, Prussians 36%; routed units count a fifth, shaken ones about half);
+- one side breaks: its strength has fallen by its breaking share (in 1806 French 46%, Prussians 36%; in 1813 French 44%, Allies 37%; routed units count a fifth, shaken ones about half);
 - one side leaves the field;
 - night falls: the attacker wins only with more objective points than the defender.
 
@@ -171,7 +171,19 @@ What a score means depends on the side you play. The Prussian player is measured
 
 All points are French points. The levels change only the verdict, never the rules or the computer's play. The real campaign would score some 250 to 360 points ([derivation](RESEARCH.md#8-balance)).
 
-The campaign ends early when a field army has fallen below 18% of its first strength.
+In 1813 the score belongs to the Allies: their towns at the end, plus one point for each 2,500 men the French lost, minus one for each 2,500 of their own. One table serves both sides.
+
+| Result | Allied points |
+|---|---|
+| Decisive Allied victory | 510 or more |
+| Allied victory | 460 to 509 |
+| Indecisive campaign | 420 to 459 |
+| French victory | 370 to 419 |
+| Decisive French victory | below 370 |
+
+The real campaign would score some 450 to 530 points ([derivation](RESEARCH.md#what-1813-would-score)).
+
+The campaign ends early when a field army has fallen below 18% of its first strength. This counts as a decisive victory of the enemy, whatever the score.
 
 ## 5. Difficulty
 
@@ -181,4 +193,26 @@ The campaign ends early when a field army has fallen below 18% of its first stre
 | Normal | as given | 100% | sound, sees as far as you |
 | Difficult | +30% | 112% | sharp, better coordination, light cavalry sees one hex further |
 
+In 1813 a French army led by the computer fights at 130% on "difficult"; at 112% the level was no harder than "normal" for an Allied player.
+
 On every level the computer plays under the fog of war.
+
+## 6. What differs in 1813
+
+The rules are the same. The module "Leipzig, the Battle of the Nations" sets its own values:
+
+| Item | 1806: French | 1806: Prussians | 1813: French | 1813: Allies |
+|---|---|---|---|---|
+| Moves first | yes | no | no | yes |
+| March hours a day | 8 | 6½ | 8 | 6½ |
+| Hours to deploy | 2 | 3 | 2 | 2½ |
+| Orders a day | 10 | 7 | 16 | 13 |
+| Living off the land | 1.25 | 0.6 | 1.1 | 0.8 |
+| Breaking share in battle (section 3) | 46% | 36% | 44% | 37% |
+| Chance that agents report an enemy corps near the place asked about | 60% | 50% | 40% | 60% |
+
+- The campaign lasts 65 days, from 16 August to 19 October 1813. A hex is 6.5 km wide.
+- Points are counted for the Allies (section 4).
+- Elbe and Oder can be crossed only at bridges. Whoever holds the bridges decides where the armies meet.
+- Saxons, Bavarians, Württembergers and other German contingents of Napoleon, and the Swedes, are "reluctant allies": they lose order faster once they have lost a fifth of their men.
+- Bennigsen's army starts at Posen and has to march to the front.

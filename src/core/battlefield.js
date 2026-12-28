@@ -2,7 +2,7 @@
 import { Grid } from './hex.js';
 import { rand } from './rng.js';
 import { BG, los, maxMp } from './battle.js';
-import { BATTLE as B, ARM_FORMS } from './rules.js';
+import { BATTLE as B, ARM_FORMS, skill } from './rules.js';
 
 export async function unpackFine(fine) { // base64 + deflate -> two byte layers
   const bin = Uint8Array.from(atob(fine.data), c => c.charCodeAt(0));
@@ -61,7 +61,7 @@ const DIRV = k => { const a = (k * 60 - 60) * Math.PI / 180; return [Math.cos(a)
 /** groups: [{uid, side, dir (0-5, map side it comes from) , arr, order, cap, els:[{t,n,m,g,c}]}] */
 export function makeBattle({ camp, hex, att, def, groups, hour, dusk, fogUntil = 0, rain = false, fort = 0, seed = 1, human = null, level = 'normal' }) {
   const f = buildField(camp, hex, seed), types = camp.troopTypes; const first = groups.find(g => g.side === att), v = DIRV(first.dir);
-  const b = { hex, att, def, types, ...f, hour, start: hour, dusk, fogUntil, rain, fort, rng: seed | 0, human, level, turn: att, units: [], loss: { [att]: 0, [def]: 0 }, pris: { [att]: 0, [def]: 0 }, guns: { [att]: 0, [def]: 0 }, home: { [att]: v, [def]: [-v[0], -v[1]] }, break: {}, start0: {}, over: null, phase: 'deploy' };
+  const b = { hex, att, def, types, ...f, hour, start: hour, dusk, fogUntil, rain, fort, rng: seed | 0, human, level, edge: { [att]: skill(camp.factions[att], level).combat, [def]: skill(camp.factions[def], level).combat }, turn: att, units: [], loss: { [att]: 0, [def]: 0 }, pris: { [att]: 0, [def]: 0 }, guns: { [att]: 0, [def]: 0 }, home: { [att]: v, [def]: [-v[0], -v[1]] }, break: {}, start0: {}, over: null, phase: 'deploy' };
   for (const o of b.obj) o.owner = def; let id = 1;
   for (const g of groups) g.els.forEach((e, k) => {
     if (e.m <= 0) return; const a = types[e.t].arm, late = g.order === 'M' && g.side === def ? (k / g.els.length * 3) | 0 : g.order === 'M' ? (k / g.els.length * 4) | 0 : 0, ar = a === 'cav' ? 0 : late;

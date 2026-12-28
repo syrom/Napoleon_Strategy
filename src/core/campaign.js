@@ -1,7 +1,7 @@
 // The campaign turn: orders, marches, contact, battles, sieges, night. Pure logic on a plain JSON state.
 import { Heap } from './hex.js';
 import { rand, between, chance } from './rng.js';
-import { TERRAIN, RIVER, CAMP, DAY_START, DUSK, DIFFICULTY } from './rules.js';
+import { TERRAIN, RIVER, CAMP, DAY_START, DUSK, skill } from './rules.js';
 import { key } from './campaign-data.js';
 import { supplyMap, forts, feed } from './supply.js';
 import { observe, spy } from './recon.js';
@@ -32,7 +32,7 @@ export function newGame(camp, { human, level = 'normal', seed = (Math.random() *
   weather(camp, s); for (const x of camp.map.sides) { s.orders[x] = maxOrders(camp, s, x); observe(camp, s, x); } return s;
 }
 function weather(camp, s) { const w = camp.weather || {}, f = w.fixed?.[s.turn] || {}, a = rand(s), b = rand(s), c = rand(s); s.weather = { fog: f.fog ?? (a < (w.fog || 0) ? 8 + ((c * 3) | 0) : 0), rain: f.rain ?? (b < (w.rain || 0)) }; }
-export const maxOrders = (camp, s, side) => Math.max(2, Math.round(camp.factions[side].orders * (side === s.human ? 1 : 1 + DIFFICULTY[s.level].orders)));
+export const maxOrders = (camp, s, side) => Math.max(2, Math.round(camp.factions[side].orders * (side === s.human ? 1 : 1 + skill(camp.factions[side], s.level).orders)));
 export const say = (s, side, text, hex = null, kind = '') => { s.log.push({ d: s.turn, side, text, hex, kind }); if (s.log.length > 400) s.log.shift(); };
 const nameOf = (camp, h) => { const t = camp.map.townAt.get(h); if (t) return t.name; let b = null, bd = 99; for (const t of camp.map.towns) { const d = camp.map.grid.dist(t.hex, h); if (d < bd || (d === bd && t.size > b.size)) { bd = d; b = t; } } return b ? 'near ' + b.name : 'in open country'; };
 export { nameOf };
@@ -123,7 +123,7 @@ export function openBattle(camp, s) { // reinforcements marching to the guns are
     p.rolled = true; const inb = new Set(p.groups.map(g => g.uid)); for (const u of unitsAt(s, p.hex, p.def)) { inb.add(u.id); p.groups.push({ uid: u.id, side: p.def, dir: null, arr: p.hour, order: u.order }); }
     for (const u of s.units) {
       if (inb.has(u.id) || !live(u) || u.fixed || p.fort && u.side === p.def) continue; const cav = mounted(camp, u), d = G.dist(u.hex, p.hex); if (d > (cav ? 3 : 2)) continue;
-      const h = walk(camp, s, u, p.hex, u.side === p.att ? p.def : p.att); if (h == null) continue; const lead = Math.max(u.init, 0) * .15 * (u.side === s.human ? 1 : DIFFICULTY[s.level].coordination) + (d === 1 ? .1 : 0) + (camp.factions[u.side].initiative || 0);
+      const h = walk(camp, s, u, p.hex, u.side === p.att ? p.def : p.att); if (h == null) continue; const lead = Math.max(u.init, 0) * .15 * (u.side === s.human ? 1 : skill(camp.factions[u.side], s.level).coordination) + (d === 1 ? .1 : 0) + (camp.factions[u.side].initiative || 0);
       if (!chance(s, clamp(lead, .05, .95))) continue; const start = u.side === s.side ? Math.max(u.used, p.hour - 6) : p.hour - 6, arr = Math.ceil(DAY_START + start + h.t + between(s, .5, 2.5)); if (arr > DUSK - 2) continue;
       p.groups.push({ uid: u.id, side: u.side, dir: h.dir, arr, order: 'M', guns: 1 });
     }

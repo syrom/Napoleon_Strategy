@@ -55,3 +55,5 @@ export const DIFFICULTY = {
   normal: { name: 'Normal', orders: 0, combat: 1, noise: 2, scout: 1, coordination: 1 },
   hard: { name: 'Difficult', orders: .3, combat: 1.12, noise: .5, scout: 1.15, coordination: 1.25 },
 };
+/** What a level means for the computer in command of faction f; a module may set its own values in `difficulty`. */
+export const skill = (f, level) => ({ ...(DIFFICULTY[level] || DIFFICULTY.normal), ...f?.difficulty?.[level] });

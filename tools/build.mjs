@@ -1,7 +1,7 @@
 // Bundles the core, the interface and every folder in campaigns/ into one HTML file: dist/index.html
 import { build } from 'esbuild';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-const root = new URL('..', import.meta.url), at = p => new URL(p, root), order = ['jena-1806'], found = readdirSync(at('campaigns')).filter(d => existsSync(at(`campaigns/${d}/campaign.json`))).sort((a, b) => (order.includes(b) - order.includes(a)) || a.localeCompare(b));
+const root = new URL('..', import.meta.url), at = p => new URL(p, root), order = ['jena-1806', 'leipzig-1813'], found = readdirSync(at('campaigns')).filter(d => existsSync(at(`campaigns/${d}/campaign.json`))).sort((a, b) => ((order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99)) || a.localeCompare(b));
 const modules = { name: 'campaign-modules', setup(b) { b.onResolve({ filter: /^campaign-modules$/ }, () => ({ path: 'campaign-modules', namespace: 'cm' })); b.onLoad({ filter: /.*/, namespace: 'cm' }, () => ({ contents: `export default ${JSON.stringify(found.map(d => JSON.stringify(JSON.parse(readFileSync(at(`campaigns/${d}/campaign.json`))))))}`, loader: 'js' })); } };
 const r = await build({ entryPoints: [at('src/ui/app.js').pathname], bundle: true, minify: !process.argv.includes('--dev'), write: false, outdir: '/out', format: 'iife', target: 'es2022', charset: 'utf8', nodePaths: [at('node_modules').pathname], loader: { '.webp': 'dataurl', '.woff2': 'dataurl', '.jpg': 'dataurl' }, plugins: [modules] });
 const js = r.outputFiles.find(f => f.path.endsWith('.js')).text.replaceAll('</script', '<\\/script'), css = r.outputFiles.find(f => f.path.endsWith('.css')).text;

@@ -16,10 +16,11 @@
 
 | Command | Purpose |
 |---|---|
-| `npm run campaigns` | Rebuild both campaign files. Jena first; the drill takes its troop types from it. |
+| `npm run campaigns` | Rebuild all campaign files. Jena first; the drill takes its troop types from it. |
 | `npm run build` | Write `dist/index.html`. Add `-- --dev` for readable code. |
 | `npm test` | Rules, format, save and full-campaign tests |
 | `npm run simulate -- campaigns/jena-1806/campaign.json 16` | Computer against computer; use it before and after any change of balance |
-| `node tools/balance.mjs fr normal 20` | Repeatable series for one side and level; update section 8 of `docs/RESEARCH.md` with the results |
+| `node tools/balance.mjs fr normal 20 5000 campaigns/leipzig-1813/campaign.json` | Repeatable series for one side and level; first seed and file are optional (Jena is the default), `-c` adds the course of the mean. Update the balance section of `docs/RESEARCH.md` with the results. A game of 1813 takes 20 to 40 seconds |
+| `python3 tools/build_map.py <geodata> campaigns/<id> tools/<id>_towns.py` | Rebuild a map from raw geodata, which is not in this repository |
 
 In the browser, `window.game` is the application, `render_game_to_text()` returns the state as JSON and `advanceTime(ms)` runs animations.

@@ -5,7 +5,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "campaigns": "node tools/build_jena.mjs && node tools/build_drill.mjs",
+    "campaigns": "node tools/build_jena.mjs && node tools/build_drill.mjs && node tools/build_leipzig.mjs",
     "build": "node tools/build.mjs",
     "test": "node --test tests/",
     "simulate": "node tools/simulate.mjs"
