@@ -2,10 +2,18 @@
 
 A turn-based war game of the Napoleonic age against the computer, on hex maps. You lead an army on the campaign map day by day, and when armies meet you may command the battle on a second, detailed hex field.
 
-The first campaign module is **Jena and Auerstedt, 8 to 21 October 1806**. Either side can be played on three levels of difficulty.
+Two campaign modules are built in. Either side can be played on three levels of difficulty.
+
+| Module | Dates | Theatre | Size |
+|---|---|---|---|
+| **Jena and Auerstedt** | 8 to 21 October 1806, 14 turns | Thuringia and Saxony | 166,000 French against 155,000 Prussians and Saxons |
+| **Leipzig, the Battle of the Nations** | 16 August to 19 October 1813, 65 turns | Saxony, Silesia, Brandenburg, Bohemia | 403,000 men under Napoleon against 549,000 Allies |
+
+Start with 1806: it is shorter and has fewer troops to command. A third module, a small fictional exercise, serves the tutorials.
 
 ![Campaign map](docs/images/campaign.jpg)
 ![Battlefield](docs/images/battle.jpg)
+![The theatre of 1813](docs/images/campaign-1813.jpg)
 
 ## Play
 
@@ -25,7 +33,7 @@ Open `dist/index.html` in a current browser. New commanders should start with th
 | `src/core/` | The functional core: rules, supply, reconnaissance, battle, computer opponent. It knows nothing about any particular campaign. |
 | `src/ui/` | Maps, panels, manual, tutorial, sound |
 | `campaigns/<id>/campaign.json` | Campaign modules. Every folder here is built into the game; other modules can be imported while playing. |
-| `tools/` | Generators for the 1806 map, the campaign files, the figures, and a simulator |
+| `tools/` | Generators for the maps, the campaign files, the figures, and a simulator |
 | `tests/` | Automated tests (`npm test`) |
 | `art/` | Source sheets of the painted figures |
 

@@ -26,15 +26,17 @@ The file is checked on import, and problems are listed in plain words. `campaign
 
 ## Sides
 
-`"fr": { name, adj, army, color, light, commander, marchHours, deployHours, orders, forage, breakPoint, spies, home }`
+`"fr": { name, adj, army, color, light, commander, marchHours, deployHours, orders, forage, breakPoint, spies, home, difficulty }`
 
 `breakPoint` is the share of strength an army may lose in battle before it breaks. `spies` is the chance that agents find a formation. `home` (`"n"` or `"s"`) is the direction of retreat. The keys of the sides are free, but figures and the tutorial use `fr` and `pr`.
+
+`difficulty` is optional. It replaces values of `DIFFICULTY` in `src/core/rules.js` when the computer commands this side, for example `{ "hard": { "combat": 1.3 } }`. Possible values are `orders`, `combat`, `noise`, `scout` and `coordination`. Use it if a level proves too easy or too hard in a balance series.
 
 ## Troop types
 
 `"fl": { name, arm, sprite, q, traits }` with `arm` = `inf`, `cav` or `art`, quality `q` from 1 to 10 and abilities from the list in `src/core/rules.js`. Set `iconic: true` with `text`, `strong`, `weak` and `src` to show the type under *Famous units*.
 
-Figures available as `sprite`: `fr_line fr_light fr_guard fr_foot_art fr_horse_art fr_cuir fr_drag fr_huss fr_chass fr_gchass fr_hgren fr_general pr_musk pr_gren pr_fus pr_jag pr_foot_art pr_horse_art pr_cuir pr_drag pr_huss pr_general sx_line sx_heavy sx_chev sx_huss sx_art bv_line`. New ones are added in `art/` and cut with `tools/build_sprites.py`.
+Figures available as `sprite`: `fr_line fr_light fr_guard fr_foot_art fr_horse_art fr_cuir fr_drag fr_huss fr_chass fr_gchass fr_hgren fr_general pr_musk pr_gren pr_fus pr_jag pr_foot_art pr_horse_art pr_cuir pr_drag pr_huss pr_general sx_line sx_heavy sx_chev sx_huss sx_art bv_line`. In the dress of 1813: `f3_line fr_yguard s3_line pl_line pl_lanc p3_line p3_lw p3_lwcav p3_huss p3_cuir p3_drag p3_jag p3_foot_art p3_horse_art at_line at_gren at_grenz at_jag at_cuir at_huss at_foot_art ru_line ru_guard ru_jag ru_cuir ru_coss ru_foot_art sw_line`. New ones are added in `art/` and cut with `tools/build_sprites.py`.
 
 ## Formations
 
@@ -80,6 +82,6 @@ Without `fine` the game invents battlefields that fit the terrain. Without `back
 
 The table changes only the verdict. Rules and computer play do not read it.
 
-## How the 1806 module was made
+## How the modules of 1806 and 1813 were made
 
-`tools/build_map.py` turns elevation, land cover, rivers and places into `map.json` and `backdrop.jpg`. The raw geodata is too large for this repository; the script names its inputs. `tools/build_jena.mjs` adds the order of battle, history, plans and victory levels.
+`tools/build_map.py` turns elevation, land cover, rivers and places into `map.json` and `backdrop.jpg`. Its three arguments are the folder of the raw geodata, the folder of the campaign and the list of towns, roads and bridges (`tools/jena_towns.py`, `tools/leipzig_towns.py`). The raw geodata is too large for this repository; the script names its inputs. `tools/build_jena.mjs` and `tools/build_leipzig.mjs` add the order of battle, history, plans and victory levels. The historical texts of 1813 are in `campaigns/leipzig-1813/history.json`. The module of 1813 needed one general addition to `src/core/`: the optional `difficulty` of a side.

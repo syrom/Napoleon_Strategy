@@ -9,8 +9,8 @@ import { seenHexes, knownIds } from '../src/core/recon.js';
 import { CAMP } from '../src/core/rules.js';
 import { load, play } from '../tools/simulate.mjs';
 
-const JENA = 'campaigns/jena-1806/campaign.json', DRILL = 'campaigns/drill/campaign.json';
-const jena = await load(JENA), drill = await load(DRILL);
+const JENA = 'campaigns/jena-1806/campaign.json', DRILL = 'campaigns/drill/campaign.json', LEIPZIG = 'campaigns/leipzig-1813/campaign.json';
+const jena = await load(JENA), drill = await load(DRILL), leipzig = await load(LEIPZIG);
 const start = (camp, o = {}) => C.newGame(camp, { human: 'fr', level: 'normal', seed: 7, ...o });
 /** A drill battle whose first units serve as test pieces on open ground. */
 function field() {
@@ -24,9 +24,9 @@ function duel(b, a, d) { // place two units next to each other on open, level gr
   throw new Error('no open ground');
 }
 
-test('both campaign modules pass validation', () => { for (const f of [JENA, DRILL]) assert.deepEqual(validate(JSON.parse(readFileSync(f))), []); });
+test('all campaign modules pass validation', () => { for (const f of [JENA, DRILL, LEIPZIG]) assert.deepEqual(validate(JSON.parse(readFileSync(f))), []); });
 test('a broken module is refused with readable reasons', () => { const d = JSON.parse(readFileSync(DRILL)); delete d.formations; d.map.towns[0].hex = 1e6; const e = validate(d); assert.ok(e.length >= 2); assert.ok(e.every(x => typeof x === 'string')); });
-test('core contains no campaign names', () => { for (const f of ['campaign', 'campaign-ai', 'battle', 'battle-ai', 'battlefield', 'supply', 'recon', 'rules']) assert.doesNotMatch(readFileSync(`src/core/${f}.js`, 'utf8'), /Jena|Erfurt|Davout|Napoleon|Brunswick/); });
+test('core contains no campaign names', () => { for (const f of ['campaign', 'campaign-ai', 'battle', 'battle-ai', 'battlefield', 'supply', 'recon', 'rules']) assert.doesNotMatch(readFileSync(`src/core/${f}.js`, 'utf8'), /Jena|Erfurt|Davout|Napoleon|Brunswick|Leipzig|Dresden|Blücher/); });
 
 test('cavalry outmarches infantry, battle order is slower than march order', () => {
   const s = start(jena), inf = s.units.find(u => u.side === 'fr' && !u.fixed && !C.mounted(jena, u)), cost = u => [...C.reach(jena, s, u).values()].length;
@@ -63,6 +63,18 @@ test('the same seed gives the same campaign', () => { const a = play(drill, 5).s
 test('a whole campaign reaches a verdict on every level and for both sides', () => { for (const level of ['easy', 'normal', 'hard']) for (const human of ['fr', 'pr']) { const { s } = play(drill, 3, level, human); assert.ok(s.over?.text); assert.ok(s.units.every(u => C.men(u) >= 0)); } });
 test('the 1806 campaign runs to its end', () => { const { s } = play(jena, 11); assert.ok(s.over); assert.ok(s.battles.length > 3); });
 
+test('the 1813 campaign runs to its end', () => { const { s } = play(leipzig, 11); assert.ok(s.over); assert.ok(s.battles.length > 20); });
+test('the 1813 order of battle and plans are sound', () => {
+  const sprites = JSON.parse(readFileSync('src/ui/assets/sprites.json')), F = leipzig.formations; for (const [k, t] of Object.entries(leipzig.troopTypes)) { assert.ok(sprites[t.sprite], k); if (t.iconic) assert.ok(t.src.length && t.src.every(u => /^https?:/.test(u)), k); }
+  for (const side of ['fr', 'pr']) { const corps = new Set(F.filter(f => f.side === side && !f.fixed).map(f => f.corps)), plan = leipzig.ai[side].plan; assert.deepEqual([...corps].filter(c => !plan[c]), [], 'corps without a plan'); for (const [c, L] of Object.entries(plan)) { assert.ok(corps.has(c), c); for (const e of L) assert.ok(leipzig.town[Array.isArray(e) ? e[1] : e], `${c}: ${e}`); } }
+  const H = leipzig.history; assert.ok([...H.articles.flatMap(a => a.src), ...H.days.map(d => d[2]), ...H.leaders.map(l => l[3])].every(u => /^https?:/.test(u))); for (const d of H.days) assert.ok(d[0] >= '1813-08-16' && d[0] <= '1813-10-19');
+  const men = side => F.filter(f => f.side === side).flatMap(f => f.els).reduce((n, e) => n + e.m, 0); assert.ok(Math.abs(men('fr') - 403000) < 5000); assert.ok(Math.abs(men('pr') - 548000) < 5000);
+});
+test('in 1813 the great rivers are barred except at bridges, and every town can be reached', () => {
+  const s = start(leipzig), G = leipzig.map.grid, seen = new Set([leipzig.town.leipzig.hex]), q = [...seen], u = { order: 'M', els: [{ t: 'fl', m: 1000 }] }; for (const h of q) for (const j of G.neighbors(h)) if (!seen.has(j) && Number.isFinite(C.stepHours(leipzig, s, u, h, j, false))) { seen.add(j); q.push(j); }
+  assert.deepEqual(leipzig.map.towns.filter(t => !seen.has(t.hex)).map(t => t.id), []);
+});
+
 test('each side may have a victory table of its own', () => {
   const camp = { ...drill, victory: { ...drill.victory, sides: { pr: [[80, 'lost'], [60, 'drawn'], [-999, 'held']] } } }, at = human => { const s = start(camp); s.human = human; return C.verdict(camp, s); }, total = C.score(camp, start(camp)).total; assert.ok(total < 55);
   const own = drill.victory.levels; camp.victory.sides.pr = [[total + 1, 'lost'], [total, 'drawn'], [-999, 'held']];
@@ -76,4 +88,9 @@ test('the victory table never changes the course of a campaign', () => {
 test('the check finds faulty victory tables', () => {
   const raw = JSON.parse(readFileSync(new URL('../campaigns/drill/campaign.json', import.meta.url))), bad = v => validate({ ...raw, victory: { ...raw.victory, ...v } }); const n = validate(raw).length;
   assert.equal(n, 0); assert.ok(bad({ sides: { xx: raw.victory.levels } }).length); assert.ok(bad({ sides: { pr: [[10, 'a'], [20, 'b']] } }).length); assert.ok(bad({ levels: [] }).length); assert.equal(bad({ sides: { pr: raw.victory.levels } }).length, 0);
+});
+
+test('a module may set its own values for a difficulty level', async () => {
+  const { skill, DIFFICULTY } = await import('../src/core/rules.js'), f = { difficulty: { hard: { combat: 1.3 } } };
+  assert.equal(skill(f, 'hard').combat, 1.3); assert.equal(skill(f, 'hard').orders, DIFFICULTY.hard.orders); assert.equal(skill(f, 'easy').combat, DIFFICULTY.easy.combat); assert.equal(skill({}, 'hard').combat, DIFFICULTY.hard.combat);
 });

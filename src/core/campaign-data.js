@@ -1,6 +1,6 @@
 // Validates a campaign file and prepares fast lookups. The core knows nothing about 1806; everything comes from here.
 import { Grid } from './hex.js';
-import { TERRAIN, TRAITS } from './rules.js';
+import { DIFFICULTY, TERRAIN, TRAITS } from './rules.js';
 import { unpackFine } from './battlefield.js';
 
 const isInt = Number.isInteger;
@@ -15,6 +15,7 @@ export function validate(d) { // returns a list of readable problems, empty when
   if (typeof m.terrain === 'string') need([...m.terrain].every(c => TERRAIN[c]), '"map.terrain" may only contain ' + Object.keys(TERRAIN).join(' ') + '.');
   const sides = Object.keys(d.factions || {}); need(sides.length === 2, '"factions" must define exactly two sides.'); need(sides.includes(d.first), '"first" must name one of the sides.');
   for (const s of sides) for (const k of ['name', 'color', 'marchHours', 'deployHours', 'orders', 'breakPoint']) need(d.factions[s][k] != null, `factions.${s}.${k} is missing.`);
+  for (const s of sides) for (const [l, v] of Object.entries(d.factions[s].difficulty || {})) { need(DIFFICULTY[l], `factions.${s}.difficulty: unknown level "${l}".`); for (const [k, x] of Object.entries(v)) need(k !== 'name' && k in (DIFFICULTY[l] || {}) && Number.isFinite(x), `factions.${s}.difficulty.${l}.${k} is not a known number.`); }
   const hex = i => isInt(i) && i >= 0 && i < n, tid = new Set();
   for (const k of ['towns', 'roads', 'bridges', 'riverSides']) need(Array.isArray(m[k]), `"map.${k}" must be a list.`);
   for (const t of m.towns || []) { need(t.id && hex(t.hex) && t.name, `Town ${t.id || t.name || '?'} needs id, name and a hex on the map.`); need(sides.includes(t.owner), `Town ${t.id} has an unknown owner.`); need(!tid.has(t.id), `Town id ${t.id} is used twice.`); tid.add(t.id); }

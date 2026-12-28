@@ -1,11 +1,11 @@
 // Fog of war. Each side only knows what its patrols, spies and townspeople report.
-import { CAMP, DIFFICULTY } from './rules.js';
+import { CAMP, skill } from './rules.js';
 import { rand, between, chance } from './rng.js';
 import { men, armMen, isLight, dayNo } from './campaign.js';
 
 const rnd = v => v < 1000 ? Math.round(v / 100) * 100 : Math.round(v / 500) * 500;
 export function sightLevels(camp, s, side) { // unit id -> 1 presence, 2 estimate, 3 detail
-  const G = camp.map.grid, mine = s.units.filter(u => u.side === side && men(u) > 0), out = new Map(), k = side === s.human ? 1 : DIFFICULTY[s.level].scout;
+  const G = camp.map.grid, mine = s.units.filter(u => u.side === side && men(u) > 0), out = new Map(), k = side === s.human ? 1 : skill(camp.factions[side], s.level).scout;
   const foes = s.units.filter(u => u.side !== side && men(u) > 0);
   for (const e of foes) {
     let lv = 0;

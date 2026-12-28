@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Build the Jena 1806 theatre from open geodata.
+"""Build a campaign theatre from open geodata.
+
+  python3 tools/build_map.py <geodata folder> <campaign folder> [theatre file, default tools/jena_towns.py]
 
 Inputs (not in the repository, see docs/CAMPAIGN_FORMAT.md):
   dem.npz     Terrarium elevation tiles, zoom 11
   wc.npz      ESA WorldCover 2021 land cover (class 10 = trees)
   places.json, rivers.json   OpenStreetMap extracts (Overpass, ODbL)
-Outputs: campaigns/jena-1806/map.json, backdrop.jpg
+Outputs: map.json and backdrop.jpg in the campaign folder
+The theatre file holds TOWNS and ROADS and may hold THEATRE: corner, size, rivers and drawing scale (see tools/leipzig_towns.py)
 """
 import base64, heapq, json, math, sys, zlib
 from pathlib import Path
@@ -17,9 +20,10 @@ from scipy.sparse.csgraph import minimum_spanning_tree, dijkstra, connected_comp
 from scipy.ndimage import gaussian_filter
 
 GEO = Path(sys.argv[1]); OUT = Path(sys.argv[2])
-LON0, LAT0 = 10.05, 52.20
-KX, KY = 111.32*math.cos(math.radians(51)), 111.32
-COLS, ROWS, W = 31, 48, 6.5
+exec(open(sys.argv[3] if len(sys.argv) > 3 else Path(__file__).parent/'jena_towns.py').read())   # TOWNS, ROADS, THEATRE
+LON0, LAT0 = THEATRE['corner']                                       # north-west corner, degrees
+KX, KY = 111.32*math.cos(math.radians(THEATRE['parallel'])), 111.32
+(COLS, ROWS), W = THEATRE['size'], 6.5
 S = W/math.sqrt(3)
 km = lambda lon, lat: ((lon-LON0)*KX, (LAT0-lat)*KY)
 ll = lambda x, y: (LON0+x/KX, LAT0-y/KY)
@@ -47,11 +51,11 @@ for cx, cy in CEN:
     hexes.append(t); elevs.append(int(m))
 
 # ---- rivers: true course -> hexsides
-MAJOR = ['Saale', 'Elbe', 'Unstrut', 'Weiße Elster', 'Mulde', 'Zwickauer Mulde', 'Main', 'Werra']
-MINOR = ['Ilm', 'Gera', 'Itz', 'Rodach', 'Pleiße', 'Schwarza', 'Bode', 'Wipper', 'Helme', 'Orla', 'Roter Main', 'Weißer Main', 'Regnitz', 'Wisenta', 'Selbitz']
+GREAT, MAJOR, MINOR = THEATRE.get('great', []), THEATRE['major'], THEATRE['minor']   # great rivers can only be crossed by bridge
+ALIAS = {o: n for n, os in THEATRE.get('alias', {}).items() for o in os}             # names on both sides of a border -> one name
 ways = {}
 for e in json.load(open(GEO/'rivers.json'))['elements']:
-    ways.setdefault(e['tags']['name'], []).append(np.array([km(p['lon'], p['lat']) for p in e['geometry']]))
+    ways.setdefault(ALIAS.get(e['tags']['name'], e['tags']['name']), []).append(np.array([km(p['lon'], p['lat']) for p in e['geometry']]))
 def course(name):
     P = []
     for l in ways.get(name, []):
@@ -118,12 +122,12 @@ def snap(L):
         else: r.append(v)
     return r
 RIV, sides, true = [], {}, {}
-for name in MAJOR+MINOR:
+for name in GREAT+MAJOR+MINOR:
     L = course(name)
     if L is None: print('no course', name); continue
     true[name] = L; p = snap(L)
     if not p: print('no snap', name); continue
-    cls = 2 if name in MAJOR else 1
+    cls = 3 if name in GREAT else 2 if name in MAJOR else 1
     RIV.append({'name': name, 'class': cls, 'pts': [[round(float(V[v][0]), 2), round(float(V[v][1]), 2)] for v in p], 'v': p})
     for a, b in zip(p[:-1], p[1:]):
         for h, k in EDGE[(min(a, b), max(a, b))]: sides[(h, k)] = max(sides.get((h, k), 0), cls)
@@ -140,12 +144,12 @@ def find(name, near=None):
     c = [e for e in PL if e['tags'].get('name') == name]
     if near: c.sort(key=lambda e: math.hypot(e['lon']-near[0], e['lat']-near[1]))
     else: c.sort(key=lambda e: (-int(''.join(ch for ch in e['tags'].get('population', '0') if ch.isdigit()) or 0)))
-    return (c[0]['lon'], c[0]['lat']) if c else near
-exec(open(Path(__file__).parent/'jena_towns.py').read())   # TOWNS, ROADS, REAL (documented name -> OSM name)
+    if not c or (near and math.hypot(c[0]['lon']-near[0], c[0]['lat']-near[1]) > .12): print('no place', name, 'near', near); return near
+    return c[0]['lon'], c[0]['lat']
 occ, towns = {}, []
 for tid, (osm, near, extra) in TOWNS.items():
     lon, lat = find(osm, near); P = np.array(km(lon, lat)); d = np.hypot(*(CEN-P).T); order = d.argsort()[:12]; best = None
-    checks = [(R['name'], side(P, true[R['name']])) for R in RIV if R['class'] == 2]; checks = [(n, s) for n, s in checks if s[1] < 6 and s[0] != 0]
+    checks = [(R['name'], side(P, true[R['name']])) for R in RIV if R['class'] >= 2]; checks = [(n, s) for n, s in checks if s[1] < 6 and s[0] != 0]
     for h in order:
         if h in occ: continue
         bad = 0
@@ -175,7 +179,7 @@ for a, b in ROADS:
             v = nb(u, k)
             if v is None: continue
             rv = sides.get((u, k), 0); e = (min(u, v), max(u, v)); c = .55 if e in roadset else COST[hexes[v]]
-            c += 0 if e in roadset else (2.5 if rv == 2 else .3*rv)
+            c += 0 if e in roadset else (2.5 if rv >= 2 else .3*rv)
             if v in occ and v != t and v != s: c += -.1
             if d+c < dist.get(v, 1e9): dist[v] = d+c; prev[v] = u; heapq.heappush(pq, (d+c, v))
     u = t
@@ -193,7 +197,7 @@ FT = cKDTree(np.c_[fx.ravel(), fy.ravel()]); Rv = np.zeros(FR*FC, np.uint8)
 SKIP = {'Umflutehle', 'Mühlgraben', 'Flutgraben'}
 for n, ls in ways.items():
     if n in SKIP: continue
-    c2 = 2 if n in MAJOR else 1
+    c2 = 2 if n in MAJOR+GREAT else 1
     for l in ls:
         for a, b in zip(l[:-1], l[1:]):
             m = max(1, int(np.hypot(*(b-a))/.12)); q = a+(b-a)*np.linspace(0, 1, m+1)[:, None]; dd, ii = FT.query(q, distance_upper_bound=.3); ii = ii[dd < .3]
@@ -218,7 +222,7 @@ json.dump({'cols': COLS, 'rows': ROWS, 'hexKm': W, 'terrain': ''.join(hexes), 'e
   open(OUT/'map.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 
 # ---- backdrop: parchment with hachures in the manner of J. G. Lehmann
-PX = 10; IW, IH = int(MW*PX), int(MH*PX); rng = np.random.default_rng(1806)
+PX = THEATRE.get('px', 10); IW, IH = int(MW*PX), int(MH*PX); rng = np.random.default_rng(THEATRE.get('seed', 1806))
 yy, xx = np.mgrid[0:IH, 0:IW]; E = elev(xx/PX, yy/PX); Es = gaussian_filter(E, 3); gy, gx = np.gradient(Es)
 noise = sum(gaussian_filter(rng.standard_normal((IH, IW)), s)*s*a for s, a in ((1, 1.6), (12, 5), (60, 9)))
 base = np.array([232, 218, 184.])+np.stack([noise]*3, -1)*np.array([.5, .55, .7])
