@@ -38,6 +38,8 @@ The file is checked on import, and problems are listed in plain words. `campaign
 
 Figures available as `sprite`: `fr_line fr_light fr_guard fr_foot_art fr_horse_art fr_cuir fr_drag fr_huss fr_chass fr_gchass fr_hgren fr_general pr_musk pr_gren pr_fus pr_jag pr_foot_art pr_horse_art pr_cuir pr_drag pr_huss pr_general sx_line sx_heavy sx_chev sx_huss sx_art bv_line`. In the dress of 1813: `f3_line fr_yguard s3_line pl_line pl_lanc p3_line p3_lw p3_lwcav p3_huss p3_cuir p3_drag p3_jag p3_foot_art p3_horse_art at_line at_gren at_grenz at_jag at_cuir at_huss at_foot_art ru_line ru_guard ru_jag ru_cuir ru_coss ru_foot_art sw_line`. New ones are added in `art/` and cut with `tools/build_sprites.py`.
 
+Figures belong to the game, not to the campaign file. A figure the game does not know appears as French line infantry, so an older version can play a newer module, but with the wrong uniforms.
+
 ## Formations
 
 ```json
