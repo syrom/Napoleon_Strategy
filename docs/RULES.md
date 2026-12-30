@@ -192,19 +192,19 @@ What a score means depends on the side you play. The Prussian player is measured
 
 All points are French points. The levels change only the verdict, never the rules or the computer's play. The real campaign would score some 250 to 360 points ([derivation](RESEARCH.md#8-balance)).
 
-In 1813 the score belongs to the Allies: their towns at the end, plus one point for each 2,500 men the French lost, minus one for each 2,500 of their own. One table serves both sides.
+In 1813 the score belongs to the Allies: their towns at the end, plus one point for each 2,500 men the French lost, minus one for each 2,500 of their own. Here too each side has a target of its own, one the computer in the player's place reaches in about half the campaigns on normal.
 
-| Result | Allied points |
-|---|---|
-| Decisive Allied victory | 510 or more |
-| Allied victory | 460 to 509 |
-| Indecisive campaign | 420 to 459 |
-| French victory | 370 to 419 |
-| Decisive French victory | below 370 |
+| Result | You play the French | You play the Allies |
+|---|---|---|
+| Decisive Allied victory | 480 or more | 460 or more |
+| Allied victory | 450 to 479 | 415 to 459 |
+| Indecisive campaign | 430 to 449 | 390 to 414 |
+| French victory | 380 to 429 | 360 to 389 |
+| Decisive French victory | below 380 | below 360 |
 
-The real campaign would score some 450 to 530 points ([derivation](RESEARCH.md#what-1813-would-score)).
+All points are Allied points. The real campaign would score some 450 to 530 points ([derivation](RESEARCH.md#what-1813-would-score)).
 
-The campaign ends early when a field army has fallen below 18% of its first strength. This counts as a decisive victory of the enemy, whatever the score.
+The campaign ends early when a field army has fallen below 18% of its first strength in 1806, or 10% in the much longer campaign of 1813. This counts as a decisive victory of the enemy, whatever the score.
 
 ## 5. Difficulty
 
@@ -214,7 +214,7 @@ The campaign ends early when a field army has fallen below 18% of its first stre
 | Normal | as given | 100% | sound, sees as far as you |
 | Difficult | +30% | 112% | sharp, better coordination, light cavalry sees one hex further |
 
-In 1813 a French army led by the computer fights at 120% on "difficult" instead of the usual 112%; otherwise the level was hardly harder than "normal" for an Allied player.
+In 1813 "difficult" has values of its own. Against an Allied player the French fight at 125%, otherwise the level is hardly harder than "normal". Against a French player the Allies get 20% more orders (13 a day instead of 11) and fight at 105%, otherwise it can hardly be won.
 
 On every level the computer plays under the fog of war.
 

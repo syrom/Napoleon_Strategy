@@ -12,7 +12,7 @@ export const RIVER = { // extra hours without a bridge
   1: { name: 'Stream', hours: .7 }, 2: { name: 'River', hours: 6 }, 3: { name: 'Great river', hours: Infinity },
 };
 export const CAMP = {
-  stackMen: 42000, cavSpeed: .62, battleOrderSlow: 1.8, rainSlow: 1.3, zocHours: 1.5, maxHours: 12,
+  stackMen: 42000, collapse: .18, cavSpeed: .62, battleOrderSlow: 1.8, rainSlow: 1.3, zocHours: 1.5, maxHours: 12,
   bread: 4, supplyRange: 16, depotRange: 12, roadWagon: 1, offWagon: 2.2, mountainWagon: 3,
   maskMen: 2500, scoutRange: 3, spyCost: 1, patrolCost: 1, depotCost: 3, bridgeCost: 1, fatigueHour: 4,
   recoverRest: 22, recoverMarch: 8,

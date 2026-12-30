@@ -115,13 +115,13 @@ These values have no direct source. Corrections are welcome.
 
 ## 8. Balance
 
-Computer against computer, 20 campaigns for each French setting and 40 for each Prussian one. The named side was played by the computer in the player's place, so the level's handicaps applied to its opponent. Repeat a row with `node tools/balance.mjs fr easy 20`.
+Computer against computer, 40 campaigns for each row. The named side was played by the computer in the player's place, so the level's handicaps applied to its opponent. Repeat a row with `node tools/balance.mjs fr easy 40 7000`.
 
 | Player | Level | French points: median (range) | Decisive French | French | Indecisive | Prussian |
 |---|---|---|---|---|---|---|
-| French | Easy | 202 (167–262) | 6 | 12 | 2 | 0 |
-| French | Normal | 204 (136–228) | 3 | 13 | 1 | 3 |
-| French | Difficult | 189 (133–211) | 0 | 13 | 6 | 1 |
+| French | Easy | 205 (157–249) | 13 | 22 | 5 | 0 |
+| French | Normal | 183 (119–246) | 5 | 17 | 16 | 2 |
+| French | Difficult | 172 (125–235) | 3 | 13 | 15 | 9 |
 | Prussian | Easy | 179 (127–240) | 1 | 2 | 8 | 29 |
 | Prussian | Normal | 190 (143–244) | 2 | 6 | 9 | 23 |
 | Prussian | Difficult | 202 (161–265) | 3 | 13 | 11 | 13 |
@@ -146,19 +146,21 @@ The Prussian side was hard to win with one table for both: in 60 campaigns the c
 
 ### How the Prussian levels were set
 
-History alone is no useful target. No computer-played campaign with the Prussian side in the player's place came near the high count, and none passed 248, so “better than 1806” would be won nearly every time. The levels join both measures:
+History alone is no useful target. When the levels were set, no computer-played campaign with the Prussian side in the player's place came near the high count, and none passed 248, so “better than 1806” would be won nearly every time. The levels join both measures:
 
 - 240 or more, about the low count of history: decisive French victory
 - below 195, near the middle of the games on normal: Prussian victory
 - below 165, reached in about one game in six on normal: decisive Prussian victory
 
-They were set with version 1 on 60 campaigns (seeds from 5000) and then checked on 120 others (seeds from 7000): Prussia won 32 of 40 on easy, 20 of 40 on normal and 8 of 40 on difficult. The same 120 campaigns under the artillery rules of version 2 (section 10) are the ones in the table. Prussia won 29, 23 and 13 of 40, so the levels still stand clearly apart and the victory table was left as it is. "Difficult" has become somewhat easier for a Prussian player. For a French player the medians of easy and normal lie close together (202 and 204); the difference shows in the decisive victories, 6 against 3 of 20. Repeat a row with `node tools/balance.mjs pr easy 40 7000`.
+They were set with version 1 on 60 campaigns (seeds from 5000) and then checked on 120 others (seeds from 7000): Prussia won 32 of 40 on easy, 20 of 40 on normal and 8 of 40 on difficult. The same 120 campaigns under the artillery rules of version 2 (section 10) are the ones in the table. Prussia won 29, 23 and 13 of 40, so the levels still stand clearly apart and the victory table was left as it is. "Difficult" has become somewhat easier for a Prussian player.
+
+Whether normal is too easy was checked with more games. A first series of 20 French campaigns (seeds from 5000) gave 16 victories, but the 40 in the table only 22. Together with 40 more Prussian ones (seeds from 5000, 26 victories) the player's side won 38 of 60 as France and 49 of 80 as Prussia, 63% and 61%. Both sides stand alike and the first campaign may be a little kinder, so the tables were kept. Repeat a row with `node tools/balance.mjs pr easy 40 7000`.
 
 A person will play differently from the computer, and no series with human players has been made yet.
 
 ## 9. The campaign of 1813
 
-The second module, `campaigns/leipzig-1813`, covers the autumn campaign from the end of the armistice (16 August) to the last day of Leipzig (19 October). It uses the rules of 1806. The core gained one general option, `difficulty`, by which a module can tune a level for one side.
+The second module, `campaigns/leipzig-1813`, covers the autumn campaign from the end of the armistice (16 August) to the last day of Leipzig (19 October). It uses the rules of 1806. The core gained two general options: `difficulty`, by which a module can tune a level for one side, and `victory.collapse`, the strength below which a field army counts as destroyed.
 
 ### How other games treat it
 
@@ -259,20 +261,32 @@ Positions follow the opening chapters of [Petre, Napoleon's Last Campaign in Ger
 
 ### Balance
 
-Computer against computer, 14 campaigns a row, the named side in the player's place. Repeat a row with `node tools/balance.mjs fr easy 14 7000 campaigns/leipzig-1813/campaign.json`.
+Computer against computer, the named side in the player's place: 56 campaigns for each row on normal (seeds from 5000, 6000, 7000 and 9000, 14 each), 28 on difficult (seeds from 5000 and 7000) and 14 on easy (seeds from 7000). Repeat a row with `node tools/balance.mjs fr easy 14 7000 campaigns/leipzig-1813/campaign.json`. All points are Allied points; the results are seen from the player.
 
-| Player | Level | Allied points: median (range) | Decisive Allied | Allied | Indecisive | French | Decisive French |
+| Player | Level | Allied points: median (range) | Decisive victory | Victory | Indecisive | Defeat | Decisive defeat |
 |---|---|---|---|---|---|---|---|
-| French | Easy | 346 (267–393) | 0 | 0 | 0 | 3 | 11 |
-| French | Normal | 422 (347–493) | 8 | 0 | 2 | 1 | 3 |
-| French | Difficult | 491 (430–554) | 14 | 0 | 0 | 0 | 0 |
-| Allied | Easy | 461 (370–500) | 11 | 1 | 2 | 0 | 0 |
-| Allied | Normal | 427 (325–459) | 5 | 0 | 3 | 2 | 4 |
-| Allied | Difficult | 411 (359–488) | 4 | 0 | 1 | 8 | 1 |
+| French | Easy | 340 (267–393) | 11 | 3 | 0 | 0 | 0 |
+| French | Normal | 427 (347–523) | 12 | 18 | 10 | 5 | 11 |
+| French | Difficult | 468 (360–523) | 2 | 4 | 1 | 0 | 21 |
+| Allied | Easy | 481 (381–538) | 10 | 3 | 0 | 1 | 0 |
+| Allied | Normal | 420 (323–542) | 11 | 18 | 10 | 11 | 6 |
+| Allied | Difficult | 386 (326–512) | 1 | 3 | 7 | 12 | 5 |
 
-Most decisive Allied victories come from the end of the French field army, not from the score.
+On normal the player's side wins 30 of 56 campaigns as France (54%) and 29 of 56 as the Allies (52%).
 
-The artillery rules of version 2 (section 10) upset the balance of version 1: with the old 16 French and 13 Allied orders a day the Allies won 47 of 56 campaigns on normal, nearly always by destroying the French army. The following was tried on normal (seeds from 5000):
+**How the levels were set.** With the first tables of version 2 the player's side won only 15 of 42 campaigns as France and 15 of 42 as the Allies, and most results lay at the two ends of the table. There were two causes:
+
+- *A sudden end.* A field army below 18% of its first strength ended the campaign with a decisive defeat, whatever the score. That suits the ten days of 1806. In the 65 days of 1813 it cut off 34 of 84 campaigns. History itself stood near that limit: about [70,000 men](https://www.napoleon.org/en/history-of-the-two-empires/articles/200-years-ago-1814-the-french-campaign-step-by-step/) of Napoleon's army reached Mainz, [besides 35,000 stragglers](https://www.britannica.com/event/Napoleonic-Wars/Dispositions-for-the-autumn-campaign), and 18% of the 379,700 men of the French field army are 68,000. The limit for 1813 is now 10% (`victory.collapse`). It ended 7 of the 112 campaigns on normal.
+- *One table for both sides.* With equal targets the two players' chances add up to at most 100%, less the draws. Each side now has its own table, as in 1806.
+
+The tables were set on the seeds from 5000 and 6000 and checked on those from 7000 and 9000, which had no part in the choice:
+
+| Player | Set on: win, draw, loss (28) | Checked on: win, draw, loss (28) |
+|---|---|---|
+| French | 15, 6, 7 | 15, 4, 9 |
+| Allied | 14, 6, 8 | 15, 4, 9 |
+
+**Orders per day.** The artillery rules of version 2 (section 10) upset the balance of version 1: with the old 16 French and 13 Allied orders a day the Allies won 47 of 56 campaigns on normal, nearly always by destroying the French army. The following was tried on normal, still with the first tables and the limit of 18% (seeds from 5000):
 
 | Change | Result |
 |---|---|
@@ -282,21 +296,24 @@ The artillery rules of version 2 (section 10) upset the balance of version 1: wi
 | 18 French and 12 Allied orders | The Allies won 18 of 28 |
 | **19 French and 11 Allied orders** | **The Allies won 9 of 28, 7 were indecisive; adopted** |
 
-With these orders 84 campaigns on normal (seeds from 5000, 7000 and 9000) ended with 34 Allied victories, 15 indecisive results and 35 French victories. The levels were set on the seeds from 5000 and checked on those from 7000, which are the ones in the table.
+The price of the change is that an Allied player can order only 11 of his 20 corps a day.
 
-On "difficult" a French army led by the computer fights at 120% instead of the usual 112%. Version 1 needed 130%. With the new orders both values were compared for an Allied player on 42 campaigns each (the same seeds):
+**Difficult.** The usual values of the level (30% more orders, 112% in combat) do not suit 1813, so the module sets its own. Win, draw and loss are the player's; the seeds from 5000 served for the choice, those from 7000 for the check.
 
-| Level | Allied victories | Indecisive | French victories |
+| Player | Computer's side on difficult | Seeds from 5000 | Seeds from 7000 |
 |---|---|---|---|
-| Normal | 15 | 7 | 20 |
-| **Difficult, French at 120%** | **6** | **5** | **31** |
-| Difficult, French at 130% | 1 | 3 | 38 |
+| Allied | French at 120% (first setting of version 2) | – | 6, 6, 2 |
+| **Allied** | **French at 125%** | **2, 4, 8** | **2, 3, 9** |
+| Allied | French at 130% | 1, 3, 10 | – |
+| French | Allies with 14 orders at 112% (usual values) | – | 0, 0, 14 |
+| French | Allies with 14 orders at 104% | 1, 0, 13 | – |
+| French | Allies with 12 orders at 112% | 2, 1, 11 | 1, 2, 11 |
+| **French** | **Allies with 13 orders at 105%** | **4, 0, 10** | **2, 1, 11** |
+| French | Allies with 12 orders at 105% | 6, 2, 6 | 4, 1, 9 |
 
-At 130% the level could hardly be won. For a French player "difficult" is just as hard as in version 1: the computer in his place lost all 28 campaigns.
+The number of orders weighs more than the combat value. For a French player "difficult" is still mostly all or nothing: 21 of his 28 campaigns ended in a decisive defeat, 17 of them with the end of the field army.
 
-One table serves both sides. No series with human players has been made yet. The price of the change is that an Allied player can order only 11 of his 20 corps a day.
-
-The computer's campaigns are bloodier than history (on normal the French lose some 277,000 men, stragglers counted half, against about 218,000 in 1813), and many end before 19 October because the French field army falls below 18% of its first strength.
+**Limits.** No series with human players has been made yet. The computer's campaigns are bloodier than history: on normal the French lose some 250,000 men, stragglers counted half, against about 218,000 in 1813.
 
 ### What 1813 would score
 

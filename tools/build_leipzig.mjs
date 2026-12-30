@@ -217,8 +217,8 @@ const campaign = {
   description: 'The armistice is over. Napoleon stands in the centre around Dresden with some 400,000 men; three allied armies close in from Berlin, Silesia and Bohemia, and a fourth is on the march from Poland. Beat them one by one on the inner lines, or let the ring close on Leipzig.',
   start: '1813-08-16', days: 65, first: 'pr', scale: 'Hexes of 6.5 km, one day per turn',
   factions: {
-    fr: { name: 'France and her allies', adj: 'French', army: 'Grande Armée', color: '#24407c', light: '#8ea6d8', commander: 'Napoleon', marchHours: 8, deployHours: 2, orders: 19, forage: 1.1, breakPoint: .44, spies: .4, difficulty: { hard: { combat: 1.2 } }, home: 's' },
-    pr: { name: 'The Allies', adj: 'Allied', army: 'Allied armies', color: '#5a5248', light: '#d8cba8', commander: 'Schwarzenberg', marchHours: 6.5, deployHours: 2.5, orders: 11, forage: .8, breakPoint: .37, spies: .6, home: 'n' },
+    fr: { name: 'France and her allies', adj: 'French', army: 'Grande Armée', color: '#24407c', light: '#8ea6d8', commander: 'Napoleon', marchHours: 8, deployHours: 2, orders: 19, forage: 1.1, breakPoint: .44, spies: .4, difficulty: { hard: { combat: 1.25 } }, home: 's' },
+    pr: { name: 'The Allies', adj: 'Allied', army: 'Allied armies', color: '#5a5248', light: '#d8cba8', commander: 'Schwarzenberg', marchHours: 6.5, deployHours: 2.5, orders: 11, forage: .8, breakPoint: .37, spies: .6, difficulty: { hard: { orders: .2, combat: 1.05 } }, home: 'n' },
   },
   troopTypes, formations: F, map,
   weather: { fog: .15, rain: .22, fixed: { 0: { rain: false }, 9: { rain: true }, 10: { rain: true }, 11: { rain: true }, 12: { rain: true }, 13: { rain: false }, 59: { rain: true }, 61: { fog: 9, rain: false } } },
@@ -237,7 +237,10 @@ const campaign = {
       'VIII Corps': [[0, 'zittau'], [18, 'bautzen'], [30, 'dresden'], [40, 'waldheim'], [50, 'rochlitz'], [54, 'borna'], [57, 'liebertwolkwitz']], 'XIV Corps': [[0, 'pirna'], [6, 'dresden']], 'I Cavalry Corps': [[0, 'goerlitz'], [9, 'dresden'], [30, 'grossenhain'], [44, 'meissen'], [50, 'eilenburg'], [57, 'leipzig']], 'II Cavalry Corps': [[0, 'haynau'], [12, 'goerlitz'], [18, 'bautzen'], [40, 'meissen'], [50, 'dueben'], [58, 'leipzig']], 'III Cavalry Corps': [[0, 'baruth'], [9, 'jueterbog'], [15, 'wittenberg'], [24, 'torgau'], [50, 'eilenburg'], [57, 'leipzig']], 'IV Cavalry Corps': [[0, 'zittau'], [18, 'bautzen'], [40, 'waldheim'], [50, 'rochlitz'], [54, 'borna'], [57, 'liebertwolkwitz']], 'V Cavalry Corps': [[0, 'pirna'], [8, 'dresden'], [30, 'freiberg'], [46, 'mittweida'], [54, 'borna'], [57, 'liebertwolkwitz']],
       'Elbe Detachments': [[0, 'wittenberg'], [8, 'belzig'], [14, 'wittenberg'], [48, 'dueben'], [58, 'leipzig']], 'Leipzig Garrison': [[0, 'leipzig']] }, goals: P('dresden leipzig bautzen goerlitz berlin wittenberg torgau freiberg pirna halle'), hold: {}, fallback: P('leipzig weissenfels naumburg') },
   },
-  victory: { attacker: 'pr', levels: [[510, 'Decisive Allied victory'], [460, 'Allied victory'], [420, 'Indecisive campaign'], [370, 'French victory'], [-999, 'Decisive French victory']],
+  // Napoleon himself brought back only some 18% of his field army; at the usual limit history would have ended as an annihilation (docs/RESEARCH.md, section 9).
+  victory: { attacker: 'pr', collapse: .1, levels: [[480, 'Decisive Allied victory'], [450, 'Allied victory'], [430, 'Indecisive campaign'], [380, 'French victory'], [-999, 'Decisive French victory']],
+    // Each player gets a target he reaches in about half the games on normal; derivation in docs/RESEARCH.md, section 9.
+    sides: { pr: [[460, 'Decisive Allied victory'], [415, 'Allied victory'], [390, 'Indecisive campaign'], [360, 'French victory'], [-999, 'Decisive French victory']] },
     notes: { fr: 'You are outnumbered and cannot be strong everywhere. Beat one army while your marshals hold the others, and keep Dresden, Leipzig and the bridges of the Elbe. By the rules of this game the Allies reached some 450 to 530 points in 1813.', pr: 'You have more men but no single army that can face Napoleon alone. Avoid him, beat his marshals and close in on Leipzig together. By the rules of this game the Allies reached some 450 to 530 points in 1813.' },
     historic: 'By 19 October 1813 the Allies had taken Leipzig and all of Saxony up to the Saale. Dresden, Torgau, Wittenberg, Magdeburg, Glogau and Küstrin still held out behind their lines. By the rules of this game that is worth some 450 to 530 Allied points.', lossPoint: 2500 },
   history, sources: S,

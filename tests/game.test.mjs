@@ -105,9 +105,14 @@ test('the victory table never changes the course of a campaign', () => {
   const other = { ...drill, victory: { ...drill.victory, sides: { pr: [[5, 'lost'], [-999, 'held']] } } }, strip = s => { const c = JSON.parse(JSON.stringify(s)); delete c.over.text; delete c.over.winner; return JSON.stringify(c); };
   assert.equal(strip(play(drill, 9, 'normal', 'pr').s), strip(play(other, 9, 'normal', 'pr').s));
 });
+test('a campaign may set the share at which a field army has ceased to exist', () => {
+  assert.equal(C.collapseShare(drill), .18); assert.equal(C.collapseShare(leipzig), .1);
+  const at = collapse => { const camp = { ...drill, victory: { ...drill.victory, collapse } }, s = start(camp); for (const u of s.units) if (u.side === 'pr') for (const e of u.els) e.m = Math.round(e.m * .15); s.side = camp.map.sides.at(-1); C.endPhase(camp, s); C.endPhase(camp, s); return s.over?.how; };
+  assert.equal(at(.18), 'destroyed'); assert.notEqual(at(.05), 'destroyed');
+});
 test('the check finds faulty victory tables', () => {
   const raw = JSON.parse(readFileSync(new URL('../campaigns/drill/campaign.json', import.meta.url))), bad = v => validate({ ...raw, victory: { ...raw.victory, ...v } }); const n = validate(raw).length;
-  assert.equal(n, 0); assert.ok(bad({ sides: { xx: raw.victory.levels } }).length); assert.ok(bad({ sides: { pr: [[10, 'a'], [20, 'b']] } }).length); assert.ok(bad({ levels: [] }).length); assert.equal(bad({ sides: { pr: raw.victory.levels } }).length, 0);
+  assert.equal(n, 0); assert.ok(bad({ sides: { xx: raw.victory.levels } }).length); assert.ok(bad({ sides: { pr: [[10, 'a'], [20, 'b']] } }).length); assert.ok(bad({ levels: [] }).length); assert.ok(bad({ collapse: 2 }).length); assert.equal(bad({ sides: { pr: raw.victory.levels } }).length, 0);
 });
 
 test('a module may set its own values for a difficulty level', async () => {

@@ -20,7 +20,7 @@ The file is checked on import, and problems are listed in plain words. `campaign
 | `map` | The theatre |
 | `weather` | `fog` and `rain` as daily chances; `fixed` sets single days, such as `{"6": {"fog": 10}}` for fog until 10:00 on day 7 |
 | `ai` | Plans of the computer per side |
-| `victory` | `attacker`, `levels`, `lossPoint`, `historic`; optional `sides`, `notes` |
+| `victory` | `attacker`, `levels`, `lossPoint`, `historic`; optional `sides`, `notes`, `collapse` |
 | `history` | `articles`, `days`, `leaders` for the Historical Facts section |
 | `sources`, `credits` | Links and licences shown in the game |
 
@@ -84,6 +84,8 @@ Without `fine` the game invents battlefields that fit the terrain. Without `back
 
 The table changes only the verdict. Rules and computer play do not read it.
 
+`collapse` is optional: the share of its first strength below which a field army has ceased to exist. The campaign then ends at once with a decisive victory of the enemy. The usual value is `CAMP.collapse` in `src/core/rules.js` (0.18). A long campaign with heavy losses needs a lower one; 1813 uses 0.1.
+
 ## How the modules of 1806 and 1813 were made
 
-`tools/build_map.py` turns elevation, land cover, rivers and places into `map.json` and `backdrop.jpg`. Its three arguments are the folder of the raw geodata, the folder of the campaign and the list of towns, roads and bridges (`tools/jena_towns.py`, `tools/leipzig_towns.py`). The raw geodata is too large for this repository; the script names its inputs. `tools/build_jena.mjs` and `tools/build_leipzig.mjs` add the order of battle, history, plans and victory levels. The historical texts of 1813 are in `campaigns/leipzig-1813/history.json`. The module of 1813 needed one general addition to `src/core/`: the optional `difficulty` of a side.
+`tools/build_map.py` turns elevation, land cover, rivers and places into `map.json` and `backdrop.jpg`. Its three arguments are the folder of the raw geodata, the folder of the campaign and the list of towns, roads and bridges (`tools/jena_towns.py`, `tools/leipzig_towns.py`). The raw geodata is too large for this repository; the script names its inputs. `tools/build_jena.mjs` and `tools/build_leipzig.mjs` add the order of battle, history, plans and victory levels. The historical texts of 1813 are in `campaigns/leipzig-1813/history.json`. The module of 1813 needed two general additions to `src/core/`: the optional `difficulty` of a side and the optional `victory.collapse`.
