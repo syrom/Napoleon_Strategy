@@ -23,7 +23,7 @@ const FIELD = [
   { t: 'Pick a regiment', h: 'Click one of your infantry regiments. The wedge on its base shows where it faces.', ok: a => a.bv?.sel && B.arm(a.b, a.bv.sel) === 'inf' },
   { t: 'Formations', h: 'Attack column moves fast and hits hard. Line fires with every musket. Square stops cavalry, but guns tear it apart. Changing costs movement.' },
   { t: 'March', h: 'Click a light hex to move towards the village. Avoid ending a move in front of enemy guns.', ok: a => a.b?.units.some(u => u.side === a.b.human && u.moved) },
-  { t: 'Guns', h: 'Select your battery. It must be unlimbered to fire, and then it cannot move. Bring it to within three hexes of the enemy first, in the open or on a height.' },
+  { t: 'Guns', h: 'Select your battery. It must be unlimbered to fire, and then it cannot move. Bring it to within three hexes of the enemy first, in the open or on a height. Foot guns can move two hexes, unlimber and still fire in the same hour, horse guns five. Never leave guns limbered near the enemy.' },
   { t: 'End the hour', h: 'When every unit has done its work, press “End the hour”. The enemy answers.', el: '[data-a=bend]', ok: a => a.b && a.b.hour > a.b.start },
   { t: 'Fire or charge', h: 'Enemies ringed in red are within reach of the selected unit. Point at one to see the odds. Shake him by fire first, then send in the columns. Keep the cavalry for units that have left their square or lost their order.', ok: a => a.b && a.b.loss[B.other(a.b, a.b.human)] > 0 },
   { t: 'Morale', h: 'The bars at the top show how close each army is to breaking. Break the enemy, or hold more flags at dusk. If you want to see how the staff does it, press “Staff commands this hour”.' },

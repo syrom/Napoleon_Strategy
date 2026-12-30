@@ -9,6 +9,8 @@ Two campaign modules are built in. Either side can be played on three levels of 
 | **Jena and Auerstedt** | 8 to 21 October 1806, 14 turns | Thuringia and Saxony | 166,000 French against 155,000 Prussians and Saxons |
 | **Leipzig, the Battle of the Nations** | 16 August to 19 October 1813, 65 turns | Saxony, Silesia, Brandenburg, Bohemia | 403,000 men under Napoleon against 549,000 Allies |
 
+This is version 2. Its artillery moves, unlimbers and fires in one hour, hits harder and defends itself with canister; the reasons and tests are in [docs/RESEARCH.md](docs/RESEARCH.md), section 10. The game before this change is kept under the tag `Version_1`.
+
 Start with 1806: it is shorter and has fewer troops to command. A third module, a small fictional exercise, serves the tutorials.
 
 ![Campaign map](docs/images/campaign.jpg)

@@ -49,10 +49,30 @@ test('an enemy fortress closes the hexes around it until it is masked', () => {
 test('fog of war: the player starts without knowing distant enemies', () => { const s = start(jena), known = knownIds(s, 'fr'), foes = s.units.filter(u => u.side === 'pr' && !u.fixed); assert.ok(foes.some(u => !known.has(u.id))); assert.ok(seenHexes(jena, s, 'fr').size < jena.map.grid.n / 2); });
 test('patrols extend the view', () => { const s = start(jena), u = s.units.find(x => x.side === 'fr' && C.isLight(jena, x) >= 350 && !x.fixed), n = seenHexes(jena, s, 'fr').size; assert.ok(C.patrol(jena, s, u)); assert.ok(seenHexes(jena, s, 'fr').size > n); });
 
+/** A French battery with enemy infantry and cavalry as targets on a flat, empty field. */
+function battery(horse) {
+  const b = field(), pick = (side, a) => b.units.find(u => u.side === side && B.arm(b, u) === a), gun = pick('fr', 'art'), foe = pick('pr', 'inf'), cav = pick('pr', 'cav') || pick('fr', 'cav');
+  b.types = structuredClone(b.types); b.types[gun.t].traits = horse ? ['horse'] : []; b.cover.fill('.'); b.lvl.fill(0); b.river.fill(0); b.bridge.fill(0); b.rain = false; b.fogUntil = 0; b.phase = 'fight'; b.turn = 'fr';
+  for (const u of b.units) u.i = -1; Object.assign(gun, { i: B.BG.at(12, 10), d: 1, f: 'unl', st: 'ok', c: 100, g: 8, acted: false }); Object.assign(foe, { st: 'ok', c: 100, m: 1500, m0: 1500 }); return { b, gun, foe, horse: cav };
+}
+
 test('stone, scissors, paper: cavalry beats line, square beats cavalry, guns beat squares', () => {
   const b = field(), cav = b.units.find(u => B.arm(b, u) === 'cav' && u.side === 'fr'), foe = b.units.find(u => B.arm(b, u) === 'inf' && u.side === 'pr'), gun = b.units.find(u => B.arm(b, u) === 'art' && u.side === 'fr');
   duel(b, cav, foe); cav.f = 'chg'; cav.mp = 6; foe.m = foe.m0 = 1000; foe.f = 'line'; const line = B.odds(b, cav, foe); foe.f = 'sq'; const sq = B.odds(b, cav, foe); const val = o => typeof o === 'number' ? o : o.r ?? o.ratio; assert.ok(val(line) > val(sq) * 2, `${JSON.stringify(line)} ${JSON.stringify(sq)}`); assert.ok(val(sq) < 1);
-  duel(b, gun, foe); gun.f = 'unl'; const hit = f => { foe.f = f; const e = B.fireEstimate(b, gun, foe); return typeof e === 'number' ? e : e.loss ?? e.n; }; assert.ok(hit('sq') > hit('line') * 1.5);
+  duel(b, gun, foe); gun.f = 'unl'; foe.m = foe.m0 = 2000; /* large enough to stay below the cap of 30% an hour */ const hit = f => { foe.f = f; const e = B.fireEstimate(b, gun, foe); return typeof e === 'number' ? e : e.loss ?? e.n; }; assert.ok(hit('sq') > hit('line') * 1.5);
+});
+test('guns may move, unlimber and fire in one hour', () => {
+  for (const [horse, far] of [[false, 2], [true, 5]]) {
+    const { b, gun, foe } = battery(horse); gun.f = 'lim'; gun.i = B.BG.at(4, 10); foe.i = B.BG.at(4 + far + 2, 10); foe.f = 'line'; gun.mp = B.maxMp(b, gun);
+    B.move(b, gun, B.BG.at(4 + far, 10)); assert.equal(gun.i, B.BG.at(4 + far, 10)); assert.equal(B.setForm(b, gun, 'unl').length, 1); assert.ok(B.canFire(b, gun)); const m = foe.m; B.fire(b, gun, foe); assert.ok(foe.m < m); assert.ok(!B.canFire(b, gun));
+  }
+  const { b, gun } = battery(false); gun.f = 'lim'; gun.i = B.BG.at(4, 10); gun.mp = B.maxMp(b, gun); B.move(b, gun, B.BG.at(7, 10)); assert.equal(B.setForm(b, gun, 'unl').length, 0, 'three hexes leave no time to unlimber');
+});
+test('a battery defends itself: front above flank, infantry above cavalry, nothing when limbered', () => {
+  const { b, gun, foe, horse } = battery(false), front = B.BG.nb(gun.i, gun.d), rear = B.BG.nb(gun.i, (gun.d + 3) % 6), f = B.closingFire(b, gun, foe, front);
+  assert.ok(f > 0); assert.ok(Math.abs(B.closingFire(b, gun, foe, rear) / f - .5) < 1e-9); assert.ok(Math.abs(B.closingFire(b, gun, horse, front) / f - .5) < 1e-9); assert.ok(Math.abs(B.closingFire(b, gun, horse, rear) / f - .25) < 1e-9);
+  gun.f = 'lim'; assert.equal(B.closingFire(b, gun, foe, front), 0); gun.f = 'unl'; gun.st = 'rout'; assert.equal(B.closingFire(b, gun, foe, front), 0);
+  gun.st = 'ok'; foe.i = front; foe.f = 'att'; foe.mp = 3; foe.acted = false; const m = foe.m, e = B.assault(b, foe, gun).find(x => x.e === 'melee'); assert.ok(e.canister > 0); assert.ok(foe.m <= m - e.canister);
 });
 test('troops in battle order may be placed before the first shot', () => { const b = field(), u = b.units.find(x => x.side === 'fr' && x.ready && x.i >= 0); assert.equal(b.phase, 'deploy'); const to = [...B.deployCells(b, u)].find(i => i !== u.i && !B.unitAt(b, i)); assert.ok(B.deployTo(b, u, to)); assert.equal(u.i, to); });
 

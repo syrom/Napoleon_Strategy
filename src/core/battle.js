@@ -1,7 +1,7 @@
 // Tactical battle: hourly turns on 360 m hexes. Pure logic, no DOM. State is plain JSON.
 import { Grid, Heap, opp } from './hex.js';
 import { rand, between, chance } from './rng.js';
-import { FORM, GUN, COVER, BATTLE as B, DIFFICULTY } from './rules.js';
+import { FORM, GUN, BATTERY, COVER, BATTLE as B, DIFFICULTY } from './rules.js';
 
 export const BG = new Grid(B.w, B.h);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -16,10 +16,10 @@ export const stateName = u => u.st === 'rout' ? 'Routed' : u.st === 'shk' ? 'Sha
 function occupancy(b) { const m = new Map(); for (const u of b.units) if (alive(u)) m.set(u.i, u); return m; }
 export function maxMp(b, u) {
   if (u.st === 'rout') return 0;
-  let m = FORM[u.f].mp; if (u.f === 'lim' && has(b, u, 'horse')) m = 6;
+  let m = FORM[u.f].mp; if (u.f === 'lim' && has(b, u, 'horse')) m = BATTERY.horseMp;
   if (b.rain && u.f !== 'sq' && m > 2) m -= 1; return m;
 }
-export function changeCost(b, u) { const a = arm(b, u); return a === 'art' ? (has(b, u, 'horse') ? 1 : 2) : a === 'cav' ? 1 : has(b, u, 'elan') ? 1 : has(b, u, 'rigid') ? 2 : 1; }
+export function changeCost(b, u) { const a = arm(b, u); return a === 'art' ? (has(b, u, 'horse') ? BATTERY.horseUnlimber : BATTERY.unlimber) : a === 'cav' ? 1 : has(b, u, 'elan') ? 1 : has(b, u, 'rigid') ? 2 : 1; }
 
 export function stepCost(b, u, from, to) {
   const a = arm(b, u), cov = b.cover[to], free = has(b, u, 'skirmish'); let c = 1;
@@ -163,7 +163,7 @@ export function setForm(b, u, f) {
   if (u.f === f || u.st !== 'ok' && f !== 'col' && f !== 'lim' && u.st !== 'shk') return []; const c = changeCost(b, u);
   if (u.acted || u.mp < Math.min(c, maxMp(b, u) || c) && u.f !== 'unl') return [];
   if (u.f === 'sq' && u.mp < 1) return []; const frac = u.f === 'unl' ? 1 : u.mp / Math.max(1, maxMp(b, u));
-  u.f = f; const m = maxMp(b, u); u.mp = f === 'unl' ? 0 : Math.max(0, Math.min(Math.floor(m * frac), m - c)); if (f === 'unl' && !has(b, u, 'horse')) u.acted = true;
+  u.f = f; const m = maxMp(b, u); u.mp = f === 'unl' ? 0 : Math.max(0, Math.min(Math.floor(m * frac), m - c));
   return [{ e: 'form', u: u.id, f }];
 }
 export function move(b, u, to, blind = null) {
@@ -184,6 +184,11 @@ export function fire(b, u, t) {
   ev.unshift({ e: 'fire', u: u.id, t: t.id, n, gun: arm(b, u) === 'art' }); check(b); return ev;
 }
 export const canCharge = (b, u) => u.st === 'ok' && !u.acted && u.f !== 'sq' && arm(b, u) !== 'art' && u.mp >= .5;
+/** Men a battery can expect to hit when a charges it from the given cell. Limbered and routed guns are helpless. */
+export function closingFire(b, d, a, from = a.i) {
+  if (!steady(d) || arm(b, d) !== 'art' || d.f !== 'unl') return 0;
+  return d.g * BATTERY.closing * (flankOf(b, d, from) ? BATTERY.closingFlank : 1) * qf(b, d) * cf(d) * (arm(b, a) === 'cav' ? BATTERY.closingCav : 1) * diff(b, d.side);
+}
 export function assault(b, a, d) {
   if (!canCharge(b, a) || !alive(d) || BG.dist(a.i, d.i) !== 1) return [];
   const ev = [], from = a.i, at = d.i, cav = arm(b, a) === 'cav', da = arm(b, d), fl = flankOf(b, d, a.i); face(b, a, d.i); a.acted = true; a.mp = 0;
@@ -196,8 +201,9 @@ export function assault(b, a, d) {
     for (let k = 0; k < 6; k++) { const j = BG.nb(d.i, k), u = j >= 0 && unitAt(b, j); if (u && u.side === a.side && arm(b, u) === 'inf' && steady(u)) p -= .2; }
     if (chance(b, p)) { d.f = 'sq'; rec.square = 'formed'; } else rec.square = 'failed';
   }
-  if (steady(d) && (!fl || d.f === 'sq')) { // closing fire
-    let e = da === 'inf' ? d.m * FORM[d.f].fire * (b.rain ? .3 : 1) * .7 : da === 'art' && d.f === 'unl' ? d.g * 13 : 0;
+  if (da === 'art') { const e = closingFire(b, d, a, from); if (e) rec.a += rec.canister = hit(b, a, e * between(b, .6, 1.4), ev, BATTERY.closingShock); }
+  else if (steady(d) && (!fl || d.f === 'sq')) { // closing volley
+    let e = da === 'inf' ? d.m * FORM[d.f].fire * (b.rain ? .3 : 1) * .7 : 0;
     e *= qf(b, d) * cf(d) * (cav ? .75 : 1) * diff(b, d.side); if (e) rec.a += hit(b, a, e * between(b, .6, 1.4), ev, .8);
   }
   if (a.st !== 'ok') { rec.res = 'stopped'; check(b); return ev; }

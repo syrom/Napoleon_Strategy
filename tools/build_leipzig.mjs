@@ -217,8 +217,8 @@ const campaign = {
   description: 'The armistice is over. Napoleon stands in the centre around Dresden with some 400,000 men; three allied armies close in from Berlin, Silesia and Bohemia, and a fourth is on the march from Poland. Beat them one by one on the inner lines, or let the ring close on Leipzig.',
   start: '1813-08-16', days: 65, first: 'pr', scale: 'Hexes of 6.5 km, one day per turn',
   factions: {
-    fr: { name: 'France and her allies', adj: 'French', army: 'Grande Armée', color: '#24407c', light: '#8ea6d8', commander: 'Napoleon', marchHours: 8, deployHours: 2, orders: 16, forage: 1.1, breakPoint: .44, spies: .4, difficulty: { hard: { combat: 1.3 } }, home: 's' },
-    pr: { name: 'The Allies', adj: 'Allied', army: 'Allied armies', color: '#5a5248', light: '#d8cba8', commander: 'Schwarzenberg', marchHours: 6.5, deployHours: 2.5, orders: 13, forage: .8, breakPoint: .37, spies: .6, home: 'n' },
+    fr: { name: 'France and her allies', adj: 'French', army: 'Grande Armée', color: '#24407c', light: '#8ea6d8', commander: 'Napoleon', marchHours: 8, deployHours: 2, orders: 19, forage: 1.1, breakPoint: .44, spies: .4, difficulty: { hard: { combat: 1.2 } }, home: 's' },
+    pr: { name: 'The Allies', adj: 'Allied', army: 'Allied armies', color: '#5a5248', light: '#d8cba8', commander: 'Schwarzenberg', marchHours: 6.5, deployHours: 2.5, orders: 11, forage: .8, breakPoint: .37, spies: .6, home: 'n' },
   },
   troopTypes, formations: F, map,
   weather: { fog: .15, rain: .22, fixed: { 0: { rain: false }, 9: { rain: true }, 10: { rain: true }, 11: { rain: true }, 12: { rain: true }, 13: { rain: false }, 59: { rain: true }, 61: { fog: 9, rain: false } } },

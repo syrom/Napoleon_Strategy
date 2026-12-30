@@ -7,6 +7,7 @@ import { FORM, TERRAIN } from '../core/rules.js';
 import { snd } from './audio.js';
 
 const { BG } = B, dirv = k => { const a = (k * 60 - 60) * Math.PI / 180; return [Math.cos(a), Math.sin(a)]; }, fmt = n => n.toLocaleString('en-GB');
+const about = n => fmt(Math.max(10, Math.round(n / 10) * 10)), cost = o => o.c ? `; its canister will hit about ${about(o.c)} of your men` : ''; // what a charge at a battery costs
 export const oddsText = r => r >= 2 ? 'likely to break them' : r >= 1.3 ? 'should drive them back' : r >= .8 ? 'an even fight' : r >= .5 ? 'likely to be repulsed' : 'would be thrown back in disorder';
 export class BattleView {
   constructor(app, b, done) {
@@ -38,18 +39,25 @@ export class BattleView {
     if (B.canFire(b, u)) { const e = B.fireEstimate(b, u, t); if (e > 0) out.push({ k: 'fire', e }); }
     if (d === 1 && B.canCharge(b, u)) out.push({ k: 'hit', r: B.odds(b, u, t), from: u.i });
     else if (d > 1 && this.reach && B.canCharge(b, u)) { let best = null, bf = null; for (const j of BG.neighbors(t.i)) { const r = this.reach.get(j); if (!r || r.blocked || j === u.i) continue; if (r.c <= u.mp - .5) { const v = B.odds(b, u, t, j); if (!best || v > best.r) best = { k: 'hit', r: v, from: j }; } if (inf) { const e = B.fireEstimate(b, u, t, j); if (e > 0 && (!bf || e > bf.e)) bf = { k: 'fire', e, from: j }; } } if (bf && !out.length) out.push(bf); if (best) out.push(best); }
+    for (const o of out) if (o.k === 'hit') o.c = B.closingFire(b, t, u, o.from);
     return out;
+  }
+  gunHint(i, u) { // can the selected limbered battery still fire this hour?
+    const { b, sel: s } = this; if (!s || !this.mine || s.acted || s.f !== 'lim' || !B.steady(s)) return ''; const need = Math.min(B.changeCost(b, s), B.maxMp(b, s));
+    if (u && u.side !== this.me && this.seen(u)) { const e = s.mp >= need ? B.fireEstimate(b, s, u, s.i, 'unl') : 0; return e > 0 ? `<em>Unlimber where you stand to fire: about ${about(e)} hit</em>` : ''; }
+    const r = i === s.i ? { c: 0 } : this.reach?.get(i); if (!r || r.blocked || u && u !== s) return ''; return s.mp - r.c >= need ? '<em>From here the guns can still unlimber and fire this hour</em>' : '<em>Too far to unlimber this hour</em>';
   }
   // ---- input
   hover(x, y, p) { const i = x == null ? -1 : this.at(x, y); if (i !== this.hov) { this.hov = i; clock.dirty = true; } this.app.tip(i >= 0 && p ? this.tipFor(i) : '', p); }
   tipFor(i) {
-    const { b } = this, u = B.unitAt(b, i), out = []; if (u && this.seen(u)) { const T = b.types[u.t]; out.push(`<b>${u.n}</b> <span>${T.name}</span><br>${fmt(u.m)} men${u.g ? `, ${u.g} guns` : ''} · ${FORM[u.f].name} · ${B.stateName(u)}`); for (const o of this.targets.get(u.id) || []) out.push(o.k === 'fire' ? `<em>Fire${o.from != null ? ' after closing up' : ''}: about ${fmt(Math.round(o.e / 10) * 10)} hit</em>` : `<em>${B.arm(b, this.sel) === 'cav' ? 'Charge' : 'Assault'}: ${o.r.toFixed(1)} to 1, ${oddsText(o.r)}</em>`); }
+    const { b } = this, u = B.unitAt(b, i), out = []; if (u && this.seen(u)) { const T = b.types[u.t]; out.push(`<b>${u.n}</b> <span>${T.name}</span><br>${fmt(u.m)} men${u.g ? `, ${u.g} guns` : ''} · ${FORM[u.f].name} · ${B.stateName(u)}`); for (const o of this.targets.get(u.id) || []) out.push(o.k === 'fire' ? `<em>Fire${o.from != null ? ' after closing up' : ''}: about ${fmt(Math.round(o.e / 10) * 10)} hit</em>` : `<em>${B.arm(b, this.sel) === 'cav' ? 'Charge' : 'Assault'}: ${o.r.toFixed(1)} to 1, ${oddsText(o.r)}${cost(o)}</em>`); }
+    const hint = this.gunHint(i, u); if (hint) out.push(hint);
     const c = { '.': 'Open ground', w: 'Woods', v: 'Village', f: 'Fortress' }[b.cover[i]], rv = b.bridge[i] ? 'bridge' : b.river[i] === 2 ? 'river, ford takes the whole hour' : b.river[i] ? 'stream' : ''; out.push(`<span>${b.names.find(n => n.i === i)?.name ? b.names.find(n => n.i === i).name + ', ' : ''}${rv ? rv : c.toLowerCase()}, ${b.lvl[i] * 20} m</span>`); return out.join('<br>');
   }
   tap(x, y, p) {
     const i = this.at(x, y), { b } = this; this.app.closePop(); if (i < 0 || this.busy || b.over) return; const t = B.unitAt(b, i), u = this.sel;
     if (b.phase === 'deploy') { if (u && this.cells?.has(i) && t !== u) { B.deployTo(b, u, i); snd('step'); this.refresh(); return; } this.select(t && t.side === this.me ? t : null); return; }
-    if (t && t.side !== this.me && this.vis.has(t.id)) { const o = u && this.targets.get(t.id); if (!o) { this.app.battlePanel(t); return; } if (o.length === 1 && matchMedia('(hover:hover)').matches) return this.act(u, t, o[0]); this.app.pop(p, o.map(q => ({ t: q.k === 'fire' ? `${q.from != null ? 'Close up and fire' : 'Fire'}<small>about ${fmt(Math.round(q.e / 10) * 10)} hit</small>` : `${q.from !== u.i ? 'Advance and ' : ''}${B.arm(b, u) === 'cav' ? (q.from !== u.i ? 'charge' : 'Charge') : q.from !== u.i ? 'assault' : 'Assault'}<small>${q.r.toFixed(1)} to 1, ${oddsText(q.r)}</small>`, f: () => this.act(u, t, q) }))); return; }
+    if (t && t.side !== this.me && this.vis.has(t.id)) { const o = u && this.targets.get(t.id); if (!o) { this.app.battlePanel(t); return; } if (o.length === 1 && matchMedia('(hover:hover)').matches) return this.act(u, t, o[0]); this.app.pop(p, o.map(q => ({ t: q.k === 'fire' ? `${q.from != null ? 'Close up and fire' : 'Fire'}<small>about ${fmt(Math.round(q.e / 10) * 10)} hit</small>` : `${q.from !== u.i ? 'Advance and ' : ''}${B.arm(b, u) === 'cav' ? (q.from !== u.i ? 'charge' : 'Charge') : q.from !== u.i ? 'assault' : 'Assault'}<small>${q.r.toFixed(1)} to 1, ${oddsText(q.r)}${cost(q)}</small>`, f: () => this.act(u, t, q) }))); return; }
     if (t && t.side === this.me) return this.select(t === u ? null : t);
     if (u && this.mine && this.reach?.get(i) && !this.reach.get(i).blocked && i !== u.i) return this.go(u, i); this.select(null);
   }
@@ -85,7 +93,7 @@ export class BattleView {
     this.pos = {}; clock.dirty = true;
   }
   async melee(e, u, t) {
-    const a = this.xy(e.from), c = this.xy(e.at); if (!this.seen(u) && !this.seen(t)) { delete this.pos[u.id]; delete this.pos[t.id]; return; } const cav = B.arm(this.b, u) === 'cav'; if (e.square === 'formed') this.float(c, 'Square', '#24407c', 1); snd(cav ? 'hoof' : 'drum'); if (e.a > 0 && e.res !== 'evade') { snd('musket'); this.shot(c, a, false); }
+    const a = this.xy(e.from), c = this.xy(e.at); if (!this.seen(u) && !this.seen(t)) { delete this.pos[u.id]; delete this.pos[t.id]; return; } const cav = B.arm(this.b, u) === 'cav'; if (e.square === 'formed') this.float(c, 'Square', '#24407c', 1); snd(cav ? 'hoof' : 'drum'); if (e.a > 0 && e.res !== 'evade') { snd(e.canister ? 'cannon' : 'musket'); this.shot(c, a, !!e.canister); }
     await tween(cav ? 260 : 380, p => { const q = p * .62; this.pos[u.id] = [a[0] + (c[0] - a[0]) * q, a[1] + (c[1] - a[1]) * q]; }); if (e.res !== 'evade' && e.res !== 'stopped') { snd('clash'); for (let k = 0; k < 5; k++) this.puff(c[0] + (Math.random() - .5), c[1] + (Math.random() - .5) * .6, .3, '#b9a47a'); }
     const W = { broken: 'Broken', pushed: 'Driven back', stand: 'Held', repulsed: 'Repulsed', shattered: 'Shattered', stopped: 'Stopped by fire', evade: 'Horse evade', guns: `${e.guns} guns taken` }[e.res]; if (W) this.float([(a[0] + c[0]) / 2, (a[1] + c[1]) / 2 - .5], W, '#2a2117', 1); if (e.d) this.float(c, '−' + fmt(e.d), '#9c1f12'); if (e.a) this.float(a, '−' + fmt(e.a), '#9c1f12');
     const end = this.xy(u.i), s = this.pos[u.id], back = (e.dp || [e.at]).map(i => this.xy(i)); await tween(420, p => { const k = p * (back.length - 1), i = Math.min(back.length - 2, Math.floor(k)); if (back.length > 1) this.pos[t.id] = [back[i][0] + (back[i + 1][0] - back[i][0]) * (k - i), back[i][1] + (back[i + 1][1] - back[i][1]) * (k - i)]; this.pos[u.id] = [s[0] + (end[0] - s[0]) * p, s[1] + (end[1] - s[1]) * p]; }); delete this.pos[u.id]; delete this.pos[t.id]; await wait(180);

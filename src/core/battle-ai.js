@@ -3,7 +3,7 @@ import * as X from './battle.js';
 import { BG } from './battle.js';
 import { Heap } from './hex.js';
 import { between } from './rng.js';
-import { DIFFICULTY } from './rules.js';
+import { BATTERY, BATTLE, DIFFICULTY } from './rules.js';
 
 const fields = new WeakMap(); // walking distance to a goal, so rivers and woods are steered around rather than into
 function field(b, a, goal) {
@@ -48,7 +48,10 @@ function targetWorth(b, e) { const a = X.arm(b, e); return (a === 'art' ? 1.5 : 
 function assaultValue(b, u, e, from, form) {
   const r = X.odds(b, u, e, from, form), a = X.arm(b, u), d = X.arm(b, e); let v = r >= 2 ? 16 : r >= 1.3 ? 9 + (r - 1.3) * 9 : r >= .95 ? (r - .95) * 14 : -14 * (1.05 - r);
   if (a === 'inf' && d === 'cav') v = Math.min(v, 1); if (a === 'cav' && d === 'inf' && e.f !== 'sq' && b.cover[e.i] === '.') v -= 5 * Math.max(0, .22 + .055 * b.types[e.t].q + e.c / 360 - .3) + 1;
-  if (e.st === 'rout') v = Math.min(v, 5); if (d === 'art' && v > 0) v += 5; return v * targetWorth(b, e);
+  if (e.st === 'rout') v = Math.min(v, 5); if (d === 'art' && v > 0) v += 5;
+  const canister = X.closingFire(b, e, u, from) / Math.max(u.m, 1); // what the charge will cost, and whether it will be stopped short
+  if (canister) { const k = canister * BATTLE.cohesionPerLoss * BATTERY.closingShock * (1.25 - .05 * b.types[u.t].q); v -= canister * 30 + (u.c - k < BATTLE.shaken + 4 ? 14 : u.c - 1.4 * k < BATTLE.shaken ? 5 : 0); }
+  return v * targetWorth(b, e);
 }
 function* act(b, u, P, D) {
   const seen = X.visible(b, u.side), foes = b.units.filter(e => e.side !== u.side && X.steady(e) && seen.has(e.id)), all = b.units.filter(e => e.side !== u.side && X.alive(e) && seen.has(e.id));
@@ -75,7 +78,8 @@ function* act(b, u, P, D) {
     let fr = 0; for (let k = 0; k < 6; k++) { const j = BG.nb(i, k), f = j >= 0 && X.unitAt(b, j); if (f && f !== u && f.side === u.side && X.steady(f)) fr++; } v += Math.min(3, fr) * .7;
     if (weak) v += Math.min(dn, 5) * 2.2 - (dn <= 1 ? 6 : 0) - X.edgeDist(b, u.side, i) * .15;
     if (a === 'art') { // stand where targets lie at two or three hexes with a screen in front
-      const T = Math.max(0, ...all.filter(e => BG.dist(e.i, i) >= 2).map(e => X.fireEstimate(b, { ...u, i, f: 'unl', c: u.c }, e, i, 'unl'))); v += Math.min(8, T / 9) + (dn <= 1 ? -9 : 0) + b.lvl[i] * .12;
+      const T = Math.max(0, ...all.filter(e => BG.dist(e.i, i) >= 2).map(e => X.fireEstimate(b, { ...u, i, f: 'unl', c: u.c }, e, i, 'unl'))), now = left >= Math.min(X.changeCost(b, u), X.maxMp(b, u)) - 1e-6; v += Math.min(8, T / 9) * (now ? 1.4 : .7) + (dn <= 1 ? -9 : 0) + b.lvl[i] * .12;
+      if (dn <= 3 && !now) v -= 4; // never end the hour limbered under the enemy's nose
       if (dn === 2 && !b.units.some(f => f.side === u.side && f !== u && X.arm(b, f) === 'inf' && X.steady(f) && BG.dist(f.i, i) <= 1)) v -= 5;
     } else if (!weak) {
       let att = 0, tg = null, kind = 0;
