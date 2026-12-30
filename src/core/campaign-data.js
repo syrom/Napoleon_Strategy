@@ -29,6 +29,7 @@ export function validate(d) { // returns a list of readable problems, empty when
   };
   need(sides.includes(V.attacker), '"victory.attacker" must name one of the sides.'); table(V.levels, '"victory.levels"');
   for (const [k, L] of Object.entries(V.sides || {})) { need(sides.includes(k), `"victory.sides" names an unknown side "${k}".`); table(L, `"victory.sides.${k}"`); }
+  need(V.collapse == null || V.collapse > 0 && V.collapse < 1, '"victory.collapse" must lie between 0 and 1.');
   if (m.fine) need(m.fine.data && m.fine.cols >= 24 && m.fine.rows >= 20, '"map.fine" is incomplete.');
   return e;
 }

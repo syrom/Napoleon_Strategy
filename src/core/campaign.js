@@ -204,5 +204,7 @@ export function score(camp, s) { // from the attacker's point of view
 export const victoryLevels = (camp, side) => camp.victory.sides?.[side] || camp.victory.levels;
 export function verdict(camp, s) { const v = score(camp, s).total, L = victoryLevels(camp, s.human), m = L.length / 2 - .5; let i = L.findIndex(l => v >= l[0]); if (i < 0) i = L.length - 1; return { i, text: L[i][1], side: i < m ? camp.victory.attacker : i > m ? camp.enemy(camp.victory.attacker) : null }; }
 export function fieldMen(s, side) { return s.units.reduce((n, u) => n + (u.side === side && !u.fixed ? men(u) : 0), 0); }
-function checkEnd(camp, s) { if (s.over) return; for (const x of camp.map.sides) { const start = camp.formations.reduce((n, f) => n + (f.side === x && !f.fixed ? f.els.reduce((a, e) => a + e.m, 0) : 0), 0); if (fieldMen(s, x) < start * .18) finish(camp, s, 'destroyed', x); } }
+/** Below this share of its first strength a field army has ceased to exist and the campaign ends. */
+export const collapseShare = camp => camp.victory.collapse ?? CAMP.collapse;
+function checkEnd(camp, s) { if (s.over) return; for (const x of camp.map.sides) { const start = camp.formations.reduce((n, f) => n + (f.side === x && !f.fixed ? f.els.reduce((a, e) => a + e.m, 0) : 0), 0); if (fieldMen(s, x) < start * (collapseShare(camp))) finish(camp, s, 'destroyed', x); } }
 function finish(camp, s, how, side = null) { const v = verdict(camp, s); s.over = { how, side, ...score(camp, s), text: v.text, winner: v.side }; if (how === 'destroyed') { const w = camp.enemy(side), L = victoryLevels(camp, s.human); s.over.winner = w; s.over.text = w === camp.victory.attacker ? L[0][1] : L[L.length - 1][1]; } }

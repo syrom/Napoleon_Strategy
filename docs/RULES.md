@@ -119,7 +119,7 @@ The defender starts with all objectives. The battle ends when
 - **Cavalry beats infantry** in line or column: a horseman counts 2.6 times in the charge, and 1.8 times more into flank or rear.
 - **Infantry in square beats cavalry**: the charge drops to 22%.
 - **Artillery beats the square**, which takes twice the losses, and hurts columns.
-- **Infantry and cavalry beat artillery** once they reach it: 1.5 and 1.9 times.
+- **Infantry and cavalry beat artillery** once they reach it: 1.5 and 1.9 times. Guns in battery make them pay with canister first.
 
 Infantry charged in the open tries to form square at the last moment. Good, steady troops usually succeed. A flank attack, fog, or enemy infantry close by makes it much harder.
 
@@ -127,7 +127,28 @@ Woods, villages and fortress walls protect infantry from fire (losses ×0.6, ×0
 
 ### Guns
 
-Men hit per gun and hour at one, two, three and four hexes: 18, 10, 6, 4. Only 12-pounders and heavy fortress guns reach four hexes. Rain cuts artillery to 70% and musketry to 45%. In fog sight is two hexes.
+Men hit per gun and hour at one, two, three and four hexes: 22.5, 12.5, 7.5, 5. Only 12-pounders and heavy fortress guns reach four hexes. Rain cuts artillery to 70% and musketry to 45%. In fog sight is two hexes. No unit can hit more than 30% of its target in one hour of fire.
+
+**Moving and firing.** Guns may move, unlimber and fire in the same hour, as long as the movement points last.
+
+| Guns | Movement points | Unlimbering costs | Hexes in the open before firing | In rain |
+|---|---|---|---|---|
+| Foot artillery | 4 | 2 | 2 | 1 |
+| Horse artillery | 6 | 1 | 5 | 4 |
+
+Limbering up costs the same. Guns in battery cannot move.
+
+**Self-defence.** A battery in position meets every charge with canister before the enemy closes. Men hit per gun:
+
+| Attack from | By infantry | By cavalry |
+|---|---|---|
+| The front | 26 | 13 |
+| Flank or rear | 13 | 6.5 |
+| Any side, guns limbered or routed | 0 | 0 |
+
+- The numbers hold for fresh gunners of average quality. Better crews hit more, tired or shot-up ones less, and luck varies the result by up to 40% either way.
+- The fire also costs the attackers cohesion. If they fall below 30, the charge stops and the guns are saved; otherwise the charge goes on as usual.
+- Example: 800 infantry charge eight fresh guns from the front. The canister hits about 200 of them. In tests this stopped one such charge in seven; twelve guns stopped two in three. 500 cavalry lose about 110 men to eight guns and take them all the same. A battery still needs infantry or cavalry beside it.
 
 ### Cohesion
 
@@ -147,7 +168,7 @@ Every unit starts with up to 100 points of cohesion, less if it is tired. Losses
 | Cuirass | 30% fewer losses in close combat |
 | Light cavalry | Scouts on the campaign map, counts double in the pursuit |
 | Impetuous | Charge +12%, loses more cohesion afterwards |
-| Horse artillery | Unlimbers and fires in the same hour |
+| Horse artillery | Six movement points, unlimbers for one: up to five hexes and fire in the same hour |
 | 12-pounders | Range four hexes |
 | Reluctant ally | Loses cohesion faster after heavy losses |
 
@@ -171,19 +192,19 @@ What a score means depends on the side you play. The Prussian player is measured
 
 All points are French points. The levels change only the verdict, never the rules or the computer's play. The real campaign would score some 250 to 360 points ([derivation](RESEARCH.md#8-balance)).
 
-In 1813 the score belongs to the Allies: their towns at the end, plus one point for each 2,500 men the French lost, minus one for each 2,500 of their own. One table serves both sides.
+In 1813 the score belongs to the Allies: their towns at the end, plus one point for each 2,500 men the French lost, minus one for each 2,500 of their own. Here too each side has a target of its own, one the computer in the player's place reaches in about half the campaigns on normal.
 
-| Result | Allied points |
-|---|---|
-| Decisive Allied victory | 510 or more |
-| Allied victory | 460 to 509 |
-| Indecisive campaign | 420 to 459 |
-| French victory | 370 to 419 |
-| Decisive French victory | below 370 |
+| Result | You play the French | You play the Allies |
+|---|---|---|
+| Decisive Allied victory | 480 or more | 460 or more |
+| Allied victory | 450 to 479 | 415 to 459 |
+| Indecisive campaign | 430 to 449 | 390 to 414 |
+| French victory | 380 to 429 | 360 to 389 |
+| Decisive French victory | below 380 | below 360 |
 
-The real campaign would score some 450 to 530 points ([derivation](RESEARCH.md#what-1813-would-score)).
+All points are Allied points. The real campaign would score some 450 to 530 points ([derivation](RESEARCH.md#what-1813-would-score)).
 
-The campaign ends early when a field army has fallen below 18% of its first strength. This counts as a decisive victory of the enemy, whatever the score.
+The campaign ends early when a field army has fallen below 18% of its first strength in 1806, or 10% in the much longer campaign of 1813. This counts as a decisive victory of the enemy, whatever the score.
 
 ## 5. Difficulty
 
@@ -193,7 +214,7 @@ The campaign ends early when a field army has fallen below 18% of its first stre
 | Normal | as given | 100% | sound, sees as far as you |
 | Difficult | +30% | 112% | sharp, better coordination, light cavalry sees one hex further |
 
-In 1813 a French army led by the computer fights at 130% on "difficult"; at 112% the level was no harder than "normal" for an Allied player.
+In 1813 "difficult" has values of its own. Against an Allied player the French fight at 125%, otherwise the level is hardly harder than "normal". Against a French player the Allies get 20% more orders (13 a day instead of 11) and fight at 105%, otherwise it can hardly be won.
 
 On every level the computer plays under the fog of war.
 
@@ -206,7 +227,7 @@ The rules are the same. The module "Leipzig, the Battle of the Nations" sets its
 | Moves first | yes | no | no | yes |
 | March hours a day | 8 | 6½ | 8 | 6½ |
 | Hours to deploy | 2 | 3 | 2 | 2½ |
-| Orders a day | 10 | 7 | 16 | 13 |
+| Orders a day | 10 | 7 | 19 | 11 |
 | Living off the land | 1.25 | 0.6 | 1.1 | 0.8 |
 | Breaking share in battle (section 3) | 46% | 36% | 44% | 37% |
 | Chance that agents report an enemy corps near the place asked about | 60% | 50% | 40% | 60% |

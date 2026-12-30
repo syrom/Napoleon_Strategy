@@ -12,7 +12,7 @@ export const RIVER = { // extra hours without a bridge
   1: { name: 'Stream', hours: .7 }, 2: { name: 'River', hours: 6 }, 3: { name: 'Great river', hours: Infinity },
 };
 export const CAMP = {
-  stackMen: 42000, cavSpeed: .62, battleOrderSlow: 1.8, rainSlow: 1.3, zocHours: 1.5, maxHours: 12,
+  stackMen: 42000, collapse: .18, cavSpeed: .62, battleOrderSlow: 1.8, rainSlow: 1.3, zocHours: 1.5, maxHours: 12,
   bread: 4, supplyRange: 16, depotRange: 12, roadWagon: 1, offWagon: 2.2, mountainWagon: 3,
   maskMen: 2500, scoutRange: 3, spyCost: 1, patrolCost: 1, depotCost: 3, bridgeCost: 1, fatigueHour: 4,
   recoverRest: 22, recoverMarch: 8,
@@ -28,7 +28,7 @@ export const TRAITS = {
   heavy: ['Heavy cavalry', 'Charge +25%.'],
   light: ['Light cavalry', 'Scouts three hexes on the campaign map and doubles pursuit.'],
   impetuous: ['Impetuous', 'Charge +12%, but loses more order after charging.'],
-  horse: ['Horse artillery', 'Unlimbers and fires in the same hour.'],
+  horse: ['Horse artillery', 'Moves six hexes and needs only one movement point to unlimber, so it can advance five hexes and still fire.'],
   heavygun: ['12-pounders', 'Range four hexes.'],
   reluctant: ['Reluctant ally', 'Loses order faster under heavy loss.'],
   garrison: ['Garrison', 'Cannot leave its fortress.'],
@@ -44,7 +44,11 @@ export const FORM = {
   unl: { name: 'Unlimbered', short: 'In battery', arm: 'art', mp: 0, fire: 1, melee: 0, vsGun: .6, vsMusket: 1 },
 };
 export const ARM_FORMS = { inf: ['col', 'att', 'line', 'sq'], cav: ['ccol', 'chg'], art: ['lim', 'unl'] };
-export const GUN = { 1: 18, 2: 10, 3: 6, 4: 4 }; // men hit per gun and hour at each range
+export const GUN = { 1: 22.5, 2: 12.5, 3: 7.5, 4: 5 }; // men hit per gun and hour at each range
+export const BATTERY = { // moving and defending guns; unlimber = movement points for either change
+  unlimber: 2, horseMp: 6, horseUnlimber: 1,
+  closing: 26, closingFlank: .5, closingCav: .5, closingShock: .8, // canister at a charging enemy: men hit per gun, share against flank or rear, share against cavalry, share of the usual loss of cohesion
+};
 export const COVER = { '.': 1, w: .6, v: .5, f: .35 };
 export const BATTLE = {
   w: 24, h: 20, shaken: 30, rout: 12, cohesionPerLoss: 210, recover: 9, sight: 12, fogSight: 2,
